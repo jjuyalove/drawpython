@@ -161,9 +161,9 @@
       const tool = stage.tools[0];
       box.innerHTML = tool.steps.map((st, i) =>
         '<button class="tool" data-section="' + (i + 1) + '">' +
-        '<span class="t-emoji">' + ['🖼️', '🏷️', '⬤', '🙂', '🏫'][i] + '</span>' +
+        '<span class="t-emoji">' + ['🖼️', '🏷️', '🌸', '🙂', '🏫'][i] + '</span>' +
         '<span class="t-name">' + (i + 1) + '단계</span>' +
-        '<span class="t-sub">' + ['테두리', '회사명', '가운데 도형', '닉네임', '학교-반번호이름'][i] + '</span>' +
+        '<span class="t-sub">' + ['테두리', '회사명', '스피로그래프', '닉네임', '학교-반번호이름'][i] + '</span>' +
         '</button>').join('');
       $$('.tool', box).forEach(b => b.addEventListener('click', () => {
         Editor.scrollToSection(parseInt(b.dataset.section, 10));
@@ -286,14 +286,45 @@
   }
 
   /* ---------- 색상 팔레트 ---------- */
+  /* 색상 코드는 에디터에 자동으로 넣지 않고 클립보드로만 복사한다 (학생이 직접 붙여넣기) */
+  function copyText(text) {
+    return new Promise((resolve) => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => resolve(true)).catch(() => resolve(fallbackCopy(text)));
+      } else {
+        resolve(fallbackCopy(text));
+      }
+    });
+  }
+  function fallbackCopy(text) {
+    try {
+      const t = document.createElement('textarea');
+      t.value = text;
+      t.setAttribute('readonly', '');
+      t.style.cssText = 'position:fixed;top:-1000px;left:-1000px;width:1px;height:1px;opacity:0';
+      document.body.appendChild(t);
+      t.select();
+      t.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy');
+      document.body.removeChild(t);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+
   function renderPalette() {
     const box = $('#palette-swatches');
     box.innerHTML = PALETTE.map(c =>
       '<button class="sw" title="' + c.n + '  ' + c.h + '" data-hex="' + c.h + '" style="background:' + c.h + '"></button>'
     ).join('');
-    $$('.sw', box).forEach(b => b.addEventListener('click', () => {
-      withEditor(() => Editor.insertColor(b.dataset.hex));
-      toast(b.title + ' 색을 넣었어요', '');
+    $$('.sw', box).forEach(b => b.addEventListener('click', async () => {
+      const code = '"' + b.dataset.hex + '"';
+      const ok = await copyText(code);
+      $$('.sw', box).forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      setTimeout(() => b.classList.remove('on'), 1200);
+      toast(ok ? '📋 ' + code + ' 복사했어요! 원하는 자리에 붙여넣기(Ctrl+V)'
+               : '📋 복사가 안 됐어요. 코드를 직접 적어 주세요: ' + code,
+            ok ? 'green' : 'gold');
     }));
   }
 

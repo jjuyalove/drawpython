@@ -434,7 +434,7 @@ for i in range(36):
     name: '타로 명함',
     sub: '최종 미션',
     stage: 3,
-    intro: '테두리 → 회사명 → 도형 → 닉네임 → 학교-반번호이름 순서로 나만의 타로카드 명함을 완성해요. ____ 빈칸을 모두 채우면 클리어!',
+    intro: '테두리 → 회사명 → 스피로그래프 → 닉네임 → 학교-반번호이름 순서로 나만의 타로카드 명함을 완성해요. ____ 빈칸을 모두 채우면 클리어!',
     tools: [
       {
         id: 's3-card',
@@ -442,7 +442,7 @@ for i in range(36):
         name: '타로카드 명함',
         sub: '5단계 완성',
         file: '타로명함.py',
-        tip: '카드는 위에서부터 차례대로 만들어요. write()는 글자를, circle()은 가운데 도형을 담당해요.',
+        tip: '카드는 위에서부터 차례대로 만들어요. write()는 글자를, for + circle()은 가운데 스피로그래프를 담당해요.',
         code:
 `import turtle
 
@@ -473,15 +473,18 @@ t.goto(0, 165)
 t.color("#f2d98d")
 t.write("____", align="center", font=("Arial", 24, "bold"))
 
-# ══════ 3단계 · 가운데 도형 ══════
-t.goto(0, -25)
+# ══════ 3단계 · 가운데 스피로그래프 ══════
+t.penup()
+t.goto(0, 0)
 t.pendown()
-t.pensize(5)
-t.pencolor("____")
-t.fillcolor("____")
-t.begin_fill()
-t.circle(65)
-t.end_fill()
+t.pensize(2)
+colors = ["#ffd43b", "#ff8787", "#f2d98d"]
+
+# 원을 조금씩 돌려 가며 겹쳐 그려요
+for i in range(____):
+    t.color(colors[i % 3])
+    t.circle(____)
+    t.right(____)
 
 # ══════ 4단계 · 닉네임 ══════
 t.penup()
@@ -522,15 +525,17 @@ t.goto(0, 165)
 t.color("#f2d98d")
 t.write("쭈야컴퍼니", align="center", font=("Arial", 24, "bold"))
 
-# ══════ 3단계 · 가운데 도형 ══════
-t.goto(0, -25)
+# ══════ 3단계 · 가운데 스피로그래프 ══════
+t.penup()
+t.goto(0, 0)
 t.pendown()
-t.pensize(5)
-t.pencolor("#ffd43b")
-t.fillcolor("#ff6b6b")
-t.begin_fill()
-t.circle(65)
-t.end_fill()
+t.pensize(2)
+colors = ["#ffd43b", "#ff8787", "#f2d98d"]
+
+for i in range(36):
+    t.color(colors[i % 3])
+    t.circle(35)
+    t.right(10)
 
 # ══════ 4단계 · 닉네임 ══════
 t.penup()
@@ -541,16 +546,16 @@ t.write("달빛여우", align="center", font=("Arial", 22, "bold"))
 # ══════ 5단계 · 학교-반번호이름 ══════
 t.goto(0, -205)
 t.color("#9aa4c7")
-t.write("상원중-1-3-이주영", align="center", font=("Arial", 15, "normal"))
+t.write("왕선중-1-3-이주영", align="center", font=("Arial", 15, "normal"))
 `,
         /* 카드 도구는 단계(섹션)별로 체크해요 */
         sectioned: true,
         steps: [
           { text: '1단계 · 카드 테두리 액자가 있나요?', cmd: 't.forward(340) · t.left(90)', section: 1, test: 'begin_fill[\\s\\S]*end_fill' },
           { text: '2단계 · 위쪽에 회사명을 넣었나요?', cmd: 't.write("쏘옥컴퍼니", align="center", font=("Arial", 24, "bold"))', section: 2, test: 'write\\s*\\(\\s*"[^"_\\s][^"]*"' },
-          { text: '3단계 · 가운데 도형 색을 정했나요?', cmd: 't.pencolor("#ffd43b") · t.fillcolor("#ff6b6b")', section: 3, test: 'fillcolor\\s*\\(\\s*["\'](?!____)[^"\']+["\']' },
+          { text: '3단계 · 가운데에 스피로그래프를 그렸나요?', cmd: 'for i in range(36): · t.circle(35) · t.right(10)', section: 3, test: 'range\\s*\\(\\s*36\\s*\\)' },
           { text: '4단계 · 닉네임을 넣었나요?', cmd: 't.write("달빛여우", ...)', section: 4, test: 'write\\s*\\(\\s*"[^"_\\s][^"]*"' },
-          { text: '5단계 · 학교-반번호이름을 넣었나요?', cmd: 't.write("상원중-1-3-이름", ...)', section: 5, test: 'write\\s*\\(\\s*"[^"_\\s][^"]*"' }
+          { text: '5단계 · 학교-반번호이름을 넣었나요?', cmd: 't.write("왕선중-1-3-이름", ...)', section: 5, test: 'write\\s*\\(\\s*"[^"_\\s][^"]*"' }
         ]
       }
     ]
