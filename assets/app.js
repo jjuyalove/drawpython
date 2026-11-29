@@ -833,6 +833,36 @@
     if (!silent) { try { localStorage.setItem('ptl_grid', on ? '1' : '0'); } catch (e) { } }
   }
 
+  /* ---------- 실행창 마우스 좌표 표시 ---------- */
+  function initXyBadge() {
+    const stage = document.getElementById('stage');
+    const badge = document.getElementById('xy-badge');
+    if (!stage || !badge) return;
+    let raf = null, last = null;
+    const update = () => {
+      raf = null;
+      if (!last) return;
+      const r = stage.getBoundingClientRect();
+      if (!r.width) return;
+      const sc = r.width / 760;                       // 캔버스 축소/확대 배율 반영
+      const px = (last.clientX - r.left) / sc;
+      const py = (last.clientY - r.top) / sc;
+      if (px < 0 || px > 760 || py < 0 || py > 560) { badge.hidden = true; return; }
+      const x = Math.round(px - 380);                 // 가운데 = (0, 0)
+      const y = Math.round(280 - py);                 // 위가 +y
+      badge.textContent = '(' + x + ', ' + y + ')';
+      badge.hidden = false;
+    };
+    stage.addEventListener('pointermove', (e) => {
+      last = e;
+      if (!raf) raf = requestAnimationFrame(update);
+    });
+    ['pointerleave', 'pointercancel'].forEach(ev => stage.addEventListener(ev, () => {
+      last = null;
+      badge.hidden = true;
+    }));
+  }
+
   /* ---------- 시작 ---------- */
   function boot() {
     Editor.init();
@@ -845,6 +875,7 @@
     loadProgress();
     loadDrafts();
     initResizers();
+    initXyBadge();
     renderMission(); renderTabs(); renderTools(); renderFlow(); renderPalette();
     loadTool(currentTool());
     fitStage();

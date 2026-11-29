@@ -321,6 +321,14 @@ body.grid-on #stage canvas{background:transparent}
   color:#aab4c6;font-weight:800;font-size:15px;line-height:1.7;transition:opacity .4s
 }
 .stage-hint.hide{opacity:0}
+/* 마우스를 올리면 보이는 거북이 좌표 (중앙 0,0 · 위가 +y) */
+.xy-badge{
+  position:absolute;right:8px;top:8px;z-index:3;pointer-events:none;
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:0;
+  color:#fff;background:rgba(18,20,31,.72);padding:3px 8px;border-radius:8px;
+  box-shadow:0 2px 8px rgba(0,0,0,.18);white-space:nowrap
+}
+.xy-badge[hidden]{display:none}
 .stage-tools{display:flex;gap:6px;padding:10px 12px 8px}
 .stage-tools .btn{flex:1;justify-content:center}
 .console-head{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:6px 12px;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.3px}
