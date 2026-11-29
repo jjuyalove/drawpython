@@ -264,17 +264,21 @@ body.hints .hintbox{display:block}
 .editor-wrap{flex:1 1 auto;min-height:0;display:flex;background:#12141f;position:relative}
 .gutter{
   flex:0 0 auto;width:46px;overflow:hidden;background:#0e1018;border-right:1px solid #232741;
-  padding:14px 0 40px;user-select:none;font-family:var(--mono);font-size:14px;line-height:1.72;color:#4a5273;text-align:right
+  padding:14px 0 40px;user-select:none;font-family:var(--mono);font-size:14px;line-height:24px;color:#4a5273;text-align:right
 }
 .gutter div{padding-right:10px}
 .gutter div.cur{color:#a5b0d6;background:#191d2c}
 .code-area{position:relative;flex:1 1 auto;min-width:0;overflow:hidden}
 .code-area pre, .code-area textarea{
   position:absolute;inset:0;margin:0;border:0;padding:14px 16px 40px;
-  font-family:var(--mono);font-size:14px;line-height:1.72;letter-spacing:0;tab-size:4;
+  font-family:var(--mono);font-size:14px;line-height:24px;letter-spacing:0;tab-size:4;
   font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0;
-  white-space:pre;overflow:auto;background:transparent;
+  font-kerning:none;text-rendering:geometricPrecision;
+  white-space:pre;background:transparent;box-sizing:border-box;
+  /* 두 레이어의 폭을 똑같이: 스크롤바가 자리를 차지하지 않게 (스크롤은 휠·터치·키보드로) */
+  overflow:auto;scrollbar-width:none;-ms-overflow-style:none;
 }
+.code-area pre::-webkit-scrollbar,.code-area textarea::-webkit-scrollbar{display:none;width:0;height:0}
 /* 강조 레이어는 textarea 와 똑같은 글자 위치를 그대로 겹쳐 놓기만 한다(스크롤은 editor.js 가 맞춘다) */
 .code-area pre{color:#cfd8ec;z-index:1;pointer-events:none;overflow:hidden}
 .code-area pre code{font:inherit;color:inherit;background:none;padding:0;border:0;text-align:left}
@@ -283,9 +287,9 @@ body.hints .hintbox{display:block}
   -webkit-text-fill-color:transparent;
 }
 .code-area textarea::selection{background:rgba(108,92,231,.45);-webkit-text-fill-color:transparent}
-.tok-com{color:#6b789e;font-style:italic}
+.tok-com{color:#7b88ad}
 .tok-str{color:#ffd479}
-.tok-kw{color:#b197fc;font-weight:700}
+.tok-kw{color:#c6a9ff}
 .tok-num{color:#74c0fc}
 .tok-fn{color:#8ce99a}
 .tok-op{color:#a9b6d3}
@@ -450,7 +454,7 @@ body.grid-on #stage canvas{background:transparent}
   .btn.run{padding:0 13px;font-size:12.5px}
   .editor-wrap{height:calc(100dvh - 300px);min-height:280px;border-radius:0 0 14px 14px}
   .code-area pre,.code-area textarea{
-    font-size:13px;padding:10px 10px 62px;
+    font-size:13px;line-height:22px;padding:10px 10px 62px;
     white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word
   }
   .gutter{display:none}
