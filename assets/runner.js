@@ -2,7 +2,8 @@
 (function () {
   const STAGE_W = 760;
   const STAGE_H = 560;
-  const DEFAULT_LIMIT = 9000;
+  const DEFAULT_LIMIT = 9000;      // 일반 코드 (무한 반복 등) 기준
+  const TURTLE_LIMIT = 30000;       // 그림은 speed 에 따라 실제로 그리므로 시간이 더 걸린다
 
   const Console = {
     el: null,
@@ -39,7 +40,7 @@
     AttributeError: '거북이에게 없는 명령이에요. t.circle(50) 처럼 이름을 다시 확인해 보세요.',
     ValueError: '값이 올바르지 않아요. 색은 "tomato" 나 "#ff6b6b" 처럼 써 주세요.',
     ZeroDivisionError: '0으로 나눌 수 없어요.',
-    TimeLimitError: '코드가 너무 오래 걸려서 멈췄어요. 반복이 끝나지 않는지 확인해 보세요.',
+    TimeLimitError: '코드가 너무 오래 걸려서 멈췄어요. 반복이 끝나지 않는지 확인하고, 그림이라면 t.speed(8) 처럼 속도를 올려 보세요.',
     RecursionError: '너무 많이 되불렀어요(무한 반복).'
   };
 
@@ -104,9 +105,11 @@
       this.emit();
       Console.clear();
       this.resetStage();
+      this.setHint(false);   // 그리기 시작하면 '코드를 채우고 실행' 안내는 숨긴다
       /* animate: true → 코드의 t.speed(1~10) 대로 거북이가 움직이며 그린다. speed(0)이면 즉시 */
       Sk.TurtleGraphics = { target: 'stage', width: STAGE_W, height: STAGE_H, animate: true };
-      Sk.execLimit = DEFAULT_LIMIT;
+      const limit = /turtle|forward|circle|speed|goto|write/i.test(code) ? TURTLE_LIMIT : DEFAULT_LIMIT;
+      Sk.execLimit = limit;
       Sk.execStart = new Date();
 
       const started = performance.now();
@@ -122,7 +125,7 @@
       }
       const ms = Math.round(performance.now() - started);
       this.running = false;
-      Sk.execLimit = DEFAULT_LIMIT;
+      Sk.execLimit = limit;
       this.emit();
       if (result.ok) {
         this.setHint(false);

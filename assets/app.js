@@ -520,6 +520,7 @@
 
     $('#btn-run').disabled = true;
     $('#btn-run').innerHTML = '<span>⏳</span> 실행 중';
+    if (isMobile()) setMTab('out');   // 그리는 과정을 바로 볼 수 있게 결과 창으로 먼저 이동
     const res = await Runner.run(code);
     $('#btn-run').disabled = false;
     $('#btn-run').innerHTML = '<span>▶</span> 실행';
