@@ -1,5 +1,5 @@
 /* ===== 수업 자료(레슨) 정의 =====
-   각 도구(tool)는 코드 뼈대(code), 정답(solution), 그리고 미션 체크(steps)를 가집니다.
+   각 도구(tool)는 코드 뼈대(code)와 미션 체크(steps)를 가집니다.
    steps[].test 는 '주석을 뺀 코드'에 적용되는 정규식 문자열입니다.
 */
 
@@ -122,7 +122,6 @@ window.LESSONS = [
         file: 'my_code.py',
         tip: '빈 종이예요. print("Hello Python") 이나 import turtle 를 직접 쳐 보고 [▶ 실행]을 눌러 보세요.',
         code: '',
-        solution: '',
         steps: []
       }
     ]
@@ -159,16 +158,6 @@ t.speed(4)
 # ③ 반지름이 80인 원을 그려 보세요
 
 `,
-        solution:
-`import turtle
-
-t = turtle.Turtle()
-t.speed(4)
-
-t.pensize(4)
-t.color("tomato")
-t.circle(80)
-`,
         steps: [
           { text: '펜 굵기를 4로 정했나요?', easy: '펜 굵기 정하기', blank: -1, cmd: 't.pensize(4)', at: '① 펜 굵기', why: 't.pensize(4) → 펜(선) 굵기를 4로! 숫자가 클수록 선이 두꺼워요.', test: 'pensize\\s*\\(\\s*4\\s*\\)' },
           { text: '펜 색을 tomato로 바꿨나요?', easy: '펜 색 바꾸기', blank: -1, cmd: 't.color("tomato")', at: '② 펜 색을', why: 't.color("tomato") → 선 색을 토마토색으로 바꿔요. "red", "gold" 처럼 색 이름을 써요.', test: 'color\\s*\\(\\s*["\'](?:tomato|#ff6347)["\']' },
@@ -195,17 +184,6 @@ t.speed(4)
 for i in range(____):
     t.forward(____)
     t.left(____)
-`,
-        solution:
-`import turtle
-
-t = turtle.Turtle()
-t.speed(4)
-
-t.color("steelblue")
-for i in range(4):
-    t.forward(150)
-    t.left(90)
 `,
         steps: [
           { text: '펜 색을 steelblue로 바꿨나요?', easy: '색 바꾸기', blank: -1, cmd: 't.color("steelblue")', at: '① 펜 색을', why: 't.color("steelblue") → 선 색을 파란빛 강철색으로 바꿔요.', test: 'color\\s*\\(\\s*["\'](?:steelblue|#4682b4)["\']' },
@@ -235,17 +213,6 @@ for i in range(____):
     t.forward(____)
     t.left(____)
 `,
-        solution:
-`import turtle
-
-t = turtle.Turtle()
-t.speed(4)
-
-t.color("seagreen")
-for i in range(3):
-    t.forward(180)
-    t.left(120)
-`,
         steps: [
           { text: '펜 색을 seagreen으로 바꿨나요?', easy: '색 바꾸기', blank: -1, cmd: 't.color("seagreen")', at: '① 펜 색을', why: 't.color("seagreen") → 선 색을 초록빛 바다색으로 바꿔요.', test: 'color\\s*\\(\\s*["\'](?:seagreen|#2e8b57)["\']' },
           { text: '3번 반복했나요?', easy: '3번 반복하기', blank: 0, loop: '3번', loopHead: true, cmd: 'for i in range(3):', why: 'for i in range(3): → 같은 일을 3번 반복해요. i는 0, 1, 2 가 돼요.', test: 'range\\s*\\(\\s*3\\s*\\)' },
@@ -273,17 +240,6 @@ t.speed(4)
 for i in range(____):
     t.forward(____)
     t.right(____)
-`,
-        solution:
-`import turtle
-
-t = turtle.Turtle()
-t.speed(4)
-
-t.color("gold")
-for i in range(5):
-    t.forward(160)
-    t.right(144)
 `,
         steps: [
           { text: '펜 색을 gold로 바꿨나요?', easy: '색 바꾸기', blank: -1, cmd: 't.color("gold")', at: '① 펜 색을', why: 't.color("gold") → 선 색을 금색으로 바꿔요.', test: 'color\\s*\\(\\s*["\'](?:gold|#ffd700)["\']' },
@@ -319,24 +275,6 @@ for i in range(____):
     t.left(angle)        # 360 / n 도씩 돌기
 
 print(n, "각형 완성!")   # 콘솔 창에 몇 각형인지 보여 줘요
-`,
-        solution:
-`import turtle
-
-t = turtle.Turtle()
-t.speed(4)
-t.pensize(3)
-t.color("steelblue")
-
-n = int(input("몇 각형을 그릴까요? (예: 5) "))
-
-angle = 360 / n
-
-for i in range(n):
-    t.forward(120)
-    t.left(angle)
-
-print(n, "각형 완성!")
 `,
         steps: [
           { text: '몇 각형인지 input()으로 입력받았나요?', easy: 'input()으로 입력받기', blank: -1, cmd: 'n = int(input("몇 각형? "))', at: '몇 각형을 그릴지 직접 입력', why: 'input() → 실행할 때 입력창이 떠서 값을 받아요. int(...)는 글자를 숫자로 바꿔요.', test: 'int\\s*\\(\\s*input\\s*\\(' },
@@ -379,20 +317,6 @@ for i in range(____):
     t.circle(____)          # 꽃잎 크기
     t.right(____)           # 조금씩 돌기
 `,
-        solution:
-`import turtle
-
-t = turtle.Turtle()
-t.speed(0)
-t.pensize(3)
-
-colors = ["red", "orange", "gold", "limegreen", "skyblue", "violet"]
-
-for i in range(6):
-    t.color(colors[i])
-    t.circle(90)
-    t.right(60)
-`,
         steps: [
           { text: '6번 반복했나요?', easy: '6번 반복하기', loop: '6번', loopHead: true, cmd: 'for i in range(6):', why: 'for i in range(6): → 꽃잎 6장을 만들기 위해 6번 반복해요. i는 0,1,2,3,4,5 가 돼요.', test: 'range\\s*\\(\\s*6\\s*\\)' },
           { text: '색 목록에서 색을 꺼냈나요?', easy: '색 골라 쓰기', loop: '6번', cmd: 't.color(colors[i])', why: 'colors[i] → 색 목록에서 i번째 색을 꺼내요. i가 0이면 red, 1이면 orange!', test: 'colors\\s*\\[\\s*i\\s*\\]' },
@@ -422,20 +346,6 @@ for i in range(____):
     t.forward(i * ____)   # i가 커질수록 선이 점점 길어져요
     t.left(90)            # 네 번 꺾으면 다시 같은 방향!
 `,
-        solution:
-`import turtle
-
-t = turtle.Turtle()
-t.speed(0)
-t.pensize(2)
-
-colors = ["#ff6b6b", "#ffd43b", "#69db7c", "#4dabf7", "#da77f2", "#ffa94d"]
-
-for i in range(24):
-    t.color(colors[i % 6])
-    t.forward(i * 12)
-    t.left(90)
-`,
         steps: [
           { text: '24번 반복했나요?', easy: '24번 반복하기', blank: 0, loop: '24번', loopHead: true, cmd: 'for i in range(24):', why: 'for i in range(24): → 네모를 24번 그어 나선 미로를 만들어요.', test: 'range\\s*\\(\\s*24\\s*\\)' },
           { text: '한 변이 점점 길어지나요? (i * 12)', easy: '점점 길게 긋기', blank: 1, loop: '24번', cmd: 't.forward(i * 12)', why: 't.forward(i * 12) → i가 커질수록 선이 길어져요: 0, 12, 24, 36 … 나선 모양의 비밀!', test: 'forward\\s*\\(\\s*i\\s*\\*\\s*12\\s*\\)' },
@@ -463,20 +373,6 @@ for i in range(____):
     t.color(colors[i % 6])
     t.circle(____)     # 원의 크기
     t.right(____)      # 조금씩 돌리면 원이 겹치며 꽃무늬가 돼요
-`,
-        solution:
-`import turtle
-
-t = turtle.Turtle()
-t.speed(0)
-t.pensize(2)
-
-colors = ["#ff6b6b", "#ffd43b", "#69db7c", "#4dabf7", "#da77f2", "#ffa94d"]
-
-for i in range(36):
-    t.color(colors[i % 6])
-    t.circle(100)
-    t.right(10)
 `,
         steps: [
           { text: '36번 반복했나요?', easy: '36번 반복하기', blank: 0, loop: '36번', loopHead: true, cmd: 'for i in range(36):', why: 'for i in range(36): → 원을 36번 그려 꽃무늬를 만들어요.', test: 'range\\s*\\(\\s*36\\s*\\)' },
@@ -562,57 +458,6 @@ t.write("달빛여우", align="center", font=("Arial", 22, "bold"))   # ✏️ �
 t.goto(0, -205)
 t.color("#9aa4c7")
 t.write("왕선중-1-3-이름", align="center", font=("Arial", 15, "normal"))   # ✏️ 학교·반·이름 수정
-`,
-        solution:
-`import turtle
-
-t = turtle.Turtle()
-t.speed(0)
-t.hideturtle()
-
-# ══════ 1단계 · 카드 테두리 ══════
-t.penup()
-t.goto(-170, -240)
-t.pendown()
-t.pensize(6)
-t.pencolor("#d4af37")
-t.fillcolor("#1b1b2f")
-t.begin_fill()
-for i in range(2):
-    t.forward(340)
-    t.left(90)
-    t.forward(480)
-    t.left(90)
-t.end_fill()
-
-# ══════ 2단계 · 회사명 ══════
-t.penup()
-t.goto(0, 165)
-t.color("#f2d98d")
-t.write("AI COMPANY", align="center", font=("Arial", 24, "bold"))
-
-# ══════ 3단계 · 가운데 스피로그래프 ══════
-t.penup()
-t.goto(0, 0)
-t.pendown()
-t.pensize(2)
-colors = ["#ffd43b", "#ff8787", "#f2d98d"]
-
-for i in range(36):
-    t.color(colors[i % 3])
-    t.circle(30)
-    t.right(10)
-
-# ══════ 4단계 · 닉네임 ══════
-t.penup()
-t.goto(0, -95)
-t.color("white")
-t.write("달빛여우", align="center", font=("Arial", 22, "bold"))
-
-# ══════ 5단계 · 학교-반번호이름 ══════
-t.goto(0, -205)
-t.color("#9aa4c7")
-t.write("왕선중-1-3-이름", align="center", font=("Arial", 15, "normal"))
 `,
         /* 카드 도구는 단계(섹션)별로 체크해요 */
         sectioned: true,

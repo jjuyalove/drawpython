@@ -313,21 +313,12 @@
     const foot = $('#flow-foot');
     const solved = isToolSolved(tool);
     let html = '';
-    if (tool && tool.steps.length) html += '<button class="mini" id="solve-btn">정답 채우기</button>';
     if (solved) html += '<button class="mini primary" id="next-btn">다음 단계 →</button>';
     html += '<button class="mini" id="flow-cheat-btn">📖 명령어 사전</button>';
     foot.innerHTML = html;
 
     const cb2 = $('#flow-cheat-btn');
     if (cb2) cb2.addEventListener('click', openCheat);
-    const sb = $('#solve-btn');
-    if (sb) sb.addEventListener('click', async () => {
-      if (!(await askConfirm('이 예제의 정답 코드로 채울까요?\n지금 쓴 코드는 사라져요.', '정답 채우기'))) return;
-      Editor.setValue(tool.solution);
-      state.drafts[tool.id] = tool.solution;
-      saveDraftsSoon();
-      toast('정답 코드를 채웠어요. 실행해 보세요!', '');
-    });
     const nb = $('#next-btn');
     if (nb) nb.addEventListener('click', goNextStage);
   }
