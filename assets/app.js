@@ -439,24 +439,31 @@
             ok ? 'green' : 'gold');
     }));
 
-    /* 커스텀 색상: 색을 고르면 코드가 바로 복사된다 */
+    /* 커스텀 색상: 고르는 동안에는 미리보기(스와치·#hex)만 바꾼다.
+       색을 드래그하면 input 이벤트가 쉬지 않고 발생하므로, 여기서 클립보드를 건드리면
+       크롬 권한 팝업이 뜨고 토스트가 무더기로 쌓인다.
+       복사와 알림은 📋 복사 버튼을 눌렀을 때 딱 한 번만. */
     const pick = $('#custom-color');
     const hexBox = $('#custom-hex');
     const copyBtn = $('#custom-copy');
     if (!pick || !hexBox || !copyBtn) return;
     const codeOf = () => '"' + pick.value + '"';
-    const showHex = () => { hexBox.textContent = codeOf(); };
+    const showHex = () => {
+      hexBox.textContent = codeOf();
+      hexBox.style.setProperty('--hex', pick.value);
+    };
     showHex();
-    pick.addEventListener('input', async () => {
-      showHex();
-      const ok = await copyText(codeOf());
-      toast(ok ? '📋 내 색 ' + codeOf() + ' 복사했어요! 붙여넣기(Ctrl+V)'
-               : '🎨 내 색 ' + codeOf() + ' — 복사가 안 됐으면 아래 버튼을 눌러 주세요',
-            ok ? 'green' : 'gold');
-    });
+    pick.addEventListener('input', showHex);
+    pick.addEventListener('change', showHex);
+    let copying = false;
     copyBtn.addEventListener('click', async () => {
-      const ok = await copyText(codeOf());
-      toast(ok ? '📋 ' + codeOf() + ' 복사했어요!' : '복사가 안 됐어요. 직접 적어 주세요: ' + codeOf(),
+      if (copying) return;
+      copying = true;
+      const code = codeOf();
+      const ok = await copyText(code);
+      copying = false;
+      toast(ok ? '📋 ' + code + ' 복사했어요! 붙여넣기(Ctrl+V)'
+               : '복사가 안 됐어요. 직접 적어 주세요: ' + code,
             ok ? 'green' : 'gold');
     });
   }
@@ -616,13 +623,22 @@
   }
 
   /* ---------- 토스트 · 컨페티 ---------- */
+  let toastEl = null;
+  let toastTimer = 0;
   function toast(msg, cls) {
     const w = $('#toast-wrap');
+    if (!w) return;
+    /* 토스트는 화면에 항상 하나만: 새 알림이 오면 기존 것을 바로 치우고 교체한다 */
+    if (toastEl) { clearTimeout(toastTimer); toastEl.remove(); toastEl = null; }
     const el = document.createElement('div');
     el.className = 'toast ' + (cls || '');
     el.textContent = msg;
     w.appendChild(el);
-    setTimeout(() => el.remove(), 3000);
+    toastEl = el;
+    toastTimer = setTimeout(() => {
+      if (toastEl === el) toastEl = null;
+      el.remove();
+    }, 3000);
   }
 
   function confetti(n) {
