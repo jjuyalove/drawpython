@@ -120,9 +120,9 @@ t.color("tomato")
 t.circle(80)
 `,
         steps: [
-          { text: '펜 굵기를 4로 정했나요?', easy: '펜 굵기 정하기', cmd: 't.pensize(4)', test: 'pensize\\s*\\(\\s*4\\s*\\)' },
-          { text: '펜 색을 tomato로 바꿨나요?', easy: '펜 색 바꾸기', cmd: 't.color("tomato")', test: 'color\\s*\\(\\s*["\'](?:tomato|#ff6347)["\']' },
-          { text: '반지름 80짜리 원을 그렸나요?', easy: '동그라미 그리기', cmd: 't.circle(80)', test: 'circle\\s*\\(\\s*80\\s*\\)' }
+          { text: '펜 굵기를 4로 정했나요?', easy: '펜 굵기 정하기', blank: -1, cmd: 't.pensize(4)', test: 'pensize\\s*\\(\\s*4\\s*\\)' },
+          { text: '펜 색을 tomato로 바꿨나요?', easy: '펜 색 바꾸기', blank: -1, cmd: 't.color("tomato")', test: 'color\\s*\\(\\s*["\'](?:tomato|#ff6347)["\']' },
+          { text: '반지름 80짜리 원을 그렸나요?', easy: '동그라미 그리기', blank: -1, cmd: 't.circle(80)', test: 'circle\\s*\\(\\s*80\\s*\\)' }
         ]
       },
       {
@@ -158,10 +158,10 @@ for i in range(4):
     t.left(90)
 `,
         steps: [
-          { text: '펜 색을 steelblue로 바꿨나요?', easy: '색 바꾸기', cmd: 't.color("steelblue")', test: 'color\\s*\\(\\s*["\'](?:steelblue|#4682b4)["\']' },
-          { text: '4번 반복했나요?', easy: '4번 반복하기', loop: '4번', loopHead: true, cmd: 'for i in range(4):', test: 'range\\s*\\(\\s*4\\s*\\)' },
-          { text: '한 변을 150만큼 그었나요?', easy: '앞으로 150 걷기', loop: '4번', cmd: 't.forward(150)', test: 'forward\\s*\\(\\s*150\\s*\\)' },
-          { text: '90도씩 꺾었나요?', easy: '왼쪽으로 꺾기', loop: '4번', cmd: 't.left(90)', test: '(?:left|right)\\s*\\(\\s*90\\s*\\)' }
+          { text: '펜 색을 steelblue로 바꿨나요?', easy: '색 바꾸기', blank: -1, cmd: 't.color("steelblue")', test: 'color\\s*\\(\\s*["\'](?:steelblue|#4682b4)["\']' },
+          { text: '4번 반복했나요?', easy: '4번 반복하기', blank: 0, loop: '4번', loopHead: true, cmd: 'for i in range(4):', test: 'range\\s*\\(\\s*4\\s*\\)' },
+          { text: '한 변을 150만큼 그었나요?', easy: '앞으로 150 걷기', blank: 1, loop: '4번', cmd: 't.forward(150)', test: 'forward\\s*\\(\\s*150\\s*\\)' },
+          { text: '90도씩 꺾었나요?', easy: '왼쪽으로 꺾기', blank: 2, loop: '4번', cmd: 't.left(90)', test: '(?:left|right)\\s*\\(\\s*90\\s*\\)' }
         ]
       },
       {
@@ -197,10 +197,10 @@ for i in range(3):
     t.left(120)
 `,
         steps: [
-          { text: '펜 색을 seagreen으로 바꿨나요?', easy: '색 바꾸기', cmd: 't.color("seagreen")', test: 'color\\s*\\(\\s*["\'](?:seagreen|#2e8b57)["\']' },
-          { text: '3번 반복했나요?', easy: '3번 반복하기', loop: '3번', loopHead: true, cmd: 'for i in range(3):', test: 'range\\s*\\(\\s*3\\s*\\)' },
-          { text: '한 변을 180만큼 그었나요?', easy: '앞으로 180 걷기', loop: '3번', cmd: 't.forward(180)', test: 'forward\\s*\\(\\s*180\\s*\\)' },
-          { text: '120도씩 꺾었나요?', easy: '왼쪽으로 꺾기', loop: '3번', cmd: 't.left(120)', test: '(?:left|right)\\s*\\(\\s*120\\s*\\)' }
+          { text: '펜 색을 seagreen으로 바꿨나요?', easy: '색 바꾸기', blank: -1, cmd: 't.color("seagreen")', test: 'color\\s*\\(\\s*["\'](?:seagreen|#2e8b57)["\']' },
+          { text: '3번 반복했나요?', easy: '3번 반복하기', blank: 0, loop: '3번', loopHead: true, cmd: 'for i in range(3):', test: 'range\\s*\\(\\s*3\\s*\\)' },
+          { text: '한 변을 180만큼 그었나요?', easy: '앞으로 180 걷기', blank: 1, loop: '3번', cmd: 't.forward(180)', test: 'forward\\s*\\(\\s*180\\s*\\)' },
+          { text: '120도씩 꺾었나요?', easy: '왼쪽으로 꺾기', blank: 2, loop: '3번', cmd: 't.left(120)', test: '(?:left|right)\\s*\\(\\s*120\\s*\\)' }
         ]
       },
       {
@@ -236,10 +236,10 @@ for i in range(5):
     t.right(144)
 `,
         steps: [
-          { text: '펜 색을 gold로 바꿨나요?', easy: '색 바꾸기', cmd: 't.color("gold")', test: 'color\\s*\\(\\s*["\'](?:gold|#ffd700)["\']' },
-          { text: '5번 반복했나요?', easy: '5번 반복하기', loop: '5번', loopHead: true, cmd: 'for i in range(5):', test: 'range\\s*\\(\\s*5\\s*\\)' },
-          { text: '한 변을 160만큼 그었나요?', easy: '앞으로 160 걷기', loop: '5번', cmd: 't.forward(160)', test: 'forward\\s*\\(\\s*160\\s*\\)' },
-          { text: '144도씩 꺾었나요?', easy: '오른쪽으로 꺾기', loop: '5번', cmd: 't.right(144)', test: '(?:left|right)\\s*\\(\\s*144\\s*\\)' }
+          { text: '펜 색을 gold로 바꿨나요?', easy: '색 바꾸기', blank: -1, cmd: 't.color("gold")', test: 'color\\s*\\(\\s*["\'](?:gold|#ffd700)["\']' },
+          { text: '5번 반복했나요?', easy: '5번 반복하기', blank: 0, loop: '5번', loopHead: true, cmd: 'for i in range(5):', test: 'range\\s*\\(\\s*5\\s*\\)' },
+          { text: '한 변을 160만큼 그었나요?', easy: '앞으로 160 걷기', blank: 1, loop: '5번', cmd: 't.forward(160)', test: 'forward\\s*\\(\\s*160\\s*\\)' },
+          { text: '144도씩 꺾었나요?', easy: '오른쪽으로 꺾기', blank: 2, loop: '5번', cmd: 't.right(144)', test: '(?:left|right)\\s*\\(\\s*144\\s*\\)' }
         ]
       }
     ]
@@ -377,9 +377,9 @@ for i in range(24):
     t.left(90)
 `,
         steps: [
-          { text: '24번 반복했나요?', easy: '24번 반복하기', loop: '24번', loopHead: true, cmd: 'for i in range(24):', test: 'range\\s*\\(\\s*24\\s*\\)' },
-          { text: '한 변이 점점 길어지나요? (i * 12)', easy: '점점 길게 긋기', loop: '24번', cmd: 't.forward(i * 12)', test: 'forward\\s*\\(\\s*i\\s*\\*\\s*12\\s*\\)' },
-          { text: '90도씩 꺾었나요?', easy: '90도 꺾기', loop: '24번', cmd: 't.left(90)', test: '(?:left|right)\\s*\\(\\s*90\\s*\\)' }
+          { text: '24번 반복했나요?', easy: '24번 반복하기', blank: 0, loop: '24번', loopHead: true, cmd: 'for i in range(24):', test: 'range\\s*\\(\\s*24\\s*\\)' },
+          { text: '한 변이 점점 길어지나요? (i * 12)', easy: '점점 길게 긋기', blank: 1, loop: '24번', cmd: 't.forward(i * 12)', test: 'forward\\s*\\(\\s*i\\s*\\*\\s*12\\s*\\)' },
+          { text: '90도씩 꺾었나요?', easy: '90도 꺾기', blank: -1, loop: '24번', cmd: 't.left(90)', test: '(?:left|right)\\s*\\(\\s*90\\s*\\)' }
         ]
       },
       {

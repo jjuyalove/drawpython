@@ -240,7 +240,9 @@
         if (!st) return;
         li.addEventListener('click', () => {
           if (tool.sectioned && st.section) { withEditor(() => Editor.scrollToSection(st.section)); return; }
-          if (!stepOk(tool, st, Editor.getValue())) withEditor(() => Editor.focusBlank(i));
+          if (stepOk(tool, st, Editor.getValue())) return;
+          const b = (typeof st.blank === 'number') ? st.blank : i;   // 어느 빈칸으로 갈지 (단계와 빈칸이 1:1이 아닌 예제가 있음)
+          if (b >= 0) withEditor(() => Editor.focusBlank(b));
         });
       });
     }
