@@ -280,10 +280,10 @@ body.resizing .code-area textarea,body.resizing #stage{pointer-events:none}
 /* ===== center: editor ===== */
 .editor-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .filechip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;font-weight:700;color:#3b4252;background:#f4f7fe;border:1px solid var(--line);border-radius:8px;padding:4px 9px}
-.toolbar{margin-left:auto;display:flex;align-items:center;gap:6px}
+.toolbar{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .btn{
   height:34px;padding:0 12px;border-radius:9px;font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;gap:5px;
-  border:1px solid var(--line);background:#fff;color:var(--ink-soft);transition:.15s
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);transition:.15s;white-space:nowrap
 }
 .btn:hover{border-color:#c9c6ff;color:var(--brand)}
 .btn.icon{width:34px;padding:0;justify-content:center;font-size:13px}
