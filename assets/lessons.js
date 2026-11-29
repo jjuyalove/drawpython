@@ -646,6 +646,17 @@ window.CHEATSHEET = [
     ]
   },
   {
+    emoji: '🐢', name: '터틀 기본 구성(시작)',
+    items: [
+      { t: '거북이 불러오기', d: '파이썬에 들어 있는 turtle 기능을 불러와요. 코드 맨 첫 줄에 한 번만 적어요.', ex: 'import turtle' },
+      { t: '내 거북이 만들기', d: '거북이 한 마리를 만들고 이름을 t 로 붙여요. 다음부터는 t. 뒤에 명령을 적어요.', ex: 't = turtle.Turtle()' },
+      { t: '거북이 모양 바꾸기', d: '기본 화살표 대신 귀여운 거북이 모양으로 바꿔요. (arrow, turtle, circle, square 등)', ex: 't.shape("turtle")' },
+      { t: '그리는 속도 정하기', d: '1은 느림 → 10은 빠름, 0은 가장 빠름(애니메이션 없이 팍!).', ex: 't.speed(5)' },
+      { t: '펜 굵기·색 한 번에', d: '선 굵기와 색을 같이 정해 두면 그림이 훨씬 예뻐요.', ex: 't.pensize(3)\nt.color("tomato")' },
+      { t: '🐢 시작 코드 기본 틀 (통째로 복사)', d: '이 5줄이 모든 터틀 그림의 출발점! 복사해서 아래에 원하는 명령을 이어 써 보세요.', ex: 'import turtle\n\nt = turtle.Turtle()\nt.shape("turtle")\nt.speed(5)\n\nt.forward(100)\nt.right(90)\nt.forward(100)' }
+    ]
+  },
+  {
     emoji: '🐢', name: '이동·회전',
     items: [
       { t: '앞으로 걷기', d: '거북이가 보는 방향으로 그만큼 걸어요.', ex: 't.forward(100)' },
