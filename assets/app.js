@@ -527,6 +527,21 @@
     /* 버튼들 */
     $('#btn-run').addEventListener('click', runNow);
     $('#btn-stop').addEventListener('click', () => Runner.stop());
+    $('#btn-reset-progress').addEventListener('click', async () => {
+      if (!(await askConfirm('진행도와 작성한 코드를 모두 지울까요?\n다음 학생이 처음부터 시작할 수 있어요.', '모두 지우기'))) return;
+      state.progress = { s1: {}, s2: {}, s3: { done: false } };
+      state.drafts = {};
+      try {
+        localStorage.removeItem(STORE_KEY);
+        localStorage.removeItem(DRAFT_KEY);
+      } catch (e) { }
+      selectTab('free');
+      state.toolByTab = { free: 'free-hello', s1: 's1-circle', s2: 's2-flower', s3: 's3-card' };
+      state.toolId = 'free-hello';
+      loadTool(toolOf('free-hello'));
+      renderMission(); renderTabs(); renderTools(); renderFlow();
+      toast('진행도와 코드를 초기화했어요. 새로 시작!', 'green');
+    });
     $('#btn-reset').addEventListener('click', async () => {
       const tool = currentTool();
       if (!tool) return;

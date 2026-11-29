@@ -86,6 +86,9 @@ main{
 .stage-pill.done .num{background:var(--green);color:#fff}
 .stage-pill.done{color:#0b7f63}
 
+.reset-progress{margin-top:8px;width:100%;font-size:10.5px;font-weight:700;color:#a3adbf;padding:4px 0;border-radius:8px}
+.reset-progress:hover{color:var(--brand);background:#f4f5ff}
+
 /* left tabs (2x2) */
 .tabs{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:12px 12px 8px}
 .tab{
