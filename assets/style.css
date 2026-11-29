@@ -57,10 +57,20 @@ header{
 
 /* ===== layout ===== */
 main{
-  flex:1 1 auto;min-height:0;display:grid;gap:12px;padding:12px;
-  grid-template-columns:300px minmax(340px,1fr) minmax(410px,1.02fr);
+  flex:1 1 auto;min-height:0;display:grid;gap:0;padding:12px;
+  --left-w:340px;--right-w:380px;--left-fs:1;
+  grid-template-columns:var(--left-w) 10px minmax(320px,1fr) 10px var(--right-w);
   grid-template-rows:minmax(0,1fr);overflow:hidden
 }
+
+/* 3분할 경계 드래그 핸들 */
+.resizer{position:relative;cursor:col-resize;touch-action:none;display:flex;align-items:center;justify-content:center;z-index:5}
+.resizer::after{
+  content:'';width:4px;height:52px;border-radius:99px;background:#d5ddea;transition:background .15s,height .15s
+}
+.resizer:hover::after,.resizer.dragging::after{background:var(--brand);height:84px}
+body.resizing{cursor:col-resize;user-select:none}
+body.resizing .code-area textarea,body.resizing #stage{pointer-events:none}
 .panel{background:var(--panel);border-radius:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:0;overflow:hidden}
 
 /* ===== left: mission ===== */
@@ -380,7 +390,7 @@ body.hints .hintbox{display:block}
 .ccode.tall{max-height:320px}
 
 @media (max-width:1180px){
-  main{grid-template-columns:270px minmax(300px,1fr) minmax(340px,1fr);gap:10px;padding:10px}
+  main{--left-w:310px;--right-w:340px;padding:10px}
 }
 
 /* ===== 모바일 탭 / FAB (기본은 숨김) ===== */
@@ -399,6 +409,7 @@ body.hints .hintbox{display:block}
   .hbtn{height:32px;font-size:12px;padding:0 10px}
 
   main{display:block;padding:0 10px 90px;overflow:visible}
+  .resizer{display:none}
   .mtabs{
     display:flex;gap:6px;position:sticky;top:52px;z-index:39;
     padding:8px 10px;margin:0 -10px 8px;background:rgba(238,242,249,.96);
@@ -457,3 +468,39 @@ body.hints .hintbox{display:block}
   .cnav{padding:7px 10px;font-size:12px}
   .cheat-main{padding:12px 12px 18px}
 }
+
+/* ===== 왼쪽 패널 글자 크기: 경계를 드래그해 패널을 넓히면 함께 커진다 =====
+   (main 의 --left-fs 값을 JS 가 패널 너비에 맞춰 바꿔 준다. 기준 340px = 1.0) */
+.panel.left{font-size:calc(12px * var(--left-fs,1))}
+.panel.left .mission-top b{font-size:calc(13.5px * var(--left-fs,1))}
+.panel.left .mission-top .count{font-size:calc(11.5px * var(--left-fs,1))}
+.panel.left .stage-pill{font-size:calc(11px * var(--left-fs,1))}
+.panel.left .stage-pill .num{font-size:calc(11px * var(--left-fs,1))}
+.panel.left .reset-progress{font-size:calc(10.5px * var(--left-fs,1))}
+.panel.left .tab b{font-size:calc(12px * var(--left-fs,1))}
+.panel.left .tab span{font-size:calc(10.5px * var(--left-fs,1))}
+.panel.left .sec-title{font-size:calc(11px * var(--left-fs,1))}
+.panel.left .tool .t-emoji{font-size:calc(15px * var(--left-fs,1))}
+.panel.left .tool .t-name{font-size:calc(12px * var(--left-fs,1))}
+.panel.left .tool .t-sub{font-size:calc(10px * var(--left-fs,1))}
+.panel.left .flow-head b{font-size:calc(12px * var(--left-fs,1))}
+.panel.left .flow-head span{font-size:calc(10.5px * var(--left-fs,1))}
+.panel.left .flow-tip{font-size:calc(12px * var(--left-fs,1))}
+.panel.left .step .s-text{font-size:calc(13px * var(--left-fs,1))}
+.panel.left .step .s-cmd{font-size:calc(11.5px * var(--left-fs,1))}
+.panel.left .loop-badge{font-size:calc(10px * var(--left-fs,1))}
+.panel.left .mini{font-size:calc(11px * var(--left-fs,1))}
+.panel.left .hintbox h4{font-size:calc(11.5px * var(--left-fs,1))}
+.panel.left .hintbox li{font-size:calc(11.5px * var(--left-fs,1))}
+.panel.left .hintbox li em{font-size:calc(10.5px * var(--left-fs,1))}
+.panel.left .pguide-head b{font-size:calc(12.5px * var(--left-fs,1))}
+.panel.left .pguide-intro{font-size:calc(11.5px * var(--left-fs,1))}
+.panel.left .pcard-head b{font-size:calc(12px * var(--left-fs,1))}
+.panel.left .pcopy{font-size:calc(10.5px * var(--left-fs,1))}
+.panel.left .pdesc{font-size:calc(10.8px * var(--left-fs,1))}
+.panel.left .pcode code{font-size:calc(11.5px * var(--left-fs,1))}
+.panel.left .pout{font-size:calc(10.8px * var(--left-fs,1))}
+.panel.left .pout span{font-size:calc(11px * var(--left-fs,1))}
+.panel.left .pfoot{font-size:calc(10.8px * var(--left-fs,1))}
+.panel.left .palette-head b{font-size:calc(11.5px * var(--left-fs,1))}
+.panel.left .palette-head span{font-size:calc(10px * var(--left-fs,1))}

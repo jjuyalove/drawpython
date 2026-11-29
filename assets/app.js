@@ -627,6 +627,108 @@
     try { localStorage.setItem('ptl_font', state.font); } catch (e) { }
   }
 
+  /* ---------- 3분할 너비 조절 (드래그) ---------- */
+  const LAYOUT_KEY = 'ptl_layout_v1';
+  const LEFT_BASE = 340;          // 글자 배율 1.0 기준 너비
+  const LEFT_MIN = 270, LEFT_MAX = 620;
+  const RIGHT_MIN = 300, RIGHT_MAX = 660;
+  const MID_MIN = 320;
+
+  function mainEl() { return document.querySelector('main'); }
+  function layoutNow() {
+    const m = mainEl();
+    if (!m) return null;
+    const cs = getComputedStyle(m);
+    return { left: parseFloat(cs.getPropertyValue('--left-w')) || LEFT_BASE,
+             right: parseFloat(cs.getPropertyValue('--right-w')) || 380 };
+  }
+
+  function applyLayout(left, right, silent) {
+    const m = mainEl();
+    if (!m) return;
+    const total = m.clientWidth - 24 - 20;              // padding 12*2 + 리사이저 10*2
+    right = Math.min(Math.max(right, RIGHT_MIN), RIGHT_MAX);
+    left = Math.min(Math.max(left, LEFT_MIN), LEFT_MAX);
+    /* 가운데(에디터)가 너무 좁아지지 않게 */
+    if (left + right > total - MID_MIN) {
+      const over = left + right - (total - MID_MIN);
+      right = Math.max(RIGHT_MIN, right - over);
+      left = Math.max(LEFT_MIN, total - MID_MIN - right);
+    }
+    m.style.setProperty('--left-w', Math.round(left) + 'px');
+    m.style.setProperty('--right-w', Math.round(right) + 'px');
+    /* 패널 너비에 비례해 왼쪽 글자 크기 (340px = 1.0) */
+    const fs = Math.min(1.55, Math.max(0.86, left / LEFT_BASE));
+    m.style.setProperty('--left-fs', fs.toFixed(3));
+    if (!silent) {
+      if (window.requestAnimationFrame) requestAnimationFrame(fitStage);
+      if (window.Editor) Editor.render();
+    }
+  }
+
+  function saveLayout() {
+    const l = layoutNow();
+    if (l) { try { localStorage.setItem(LAYOUT_KEY, JSON.stringify(l)); } catch (e) { } }
+  }
+
+  function loadLayout() {
+    try {
+      const raw = localStorage.getItem(LAYOUT_KEY);
+      if (!raw) return null;
+      const l = JSON.parse(raw);
+      if (l && l.left && l.right) return l;
+    } catch (e) { }
+    return null;
+  }
+
+  function initResizers() {
+    const m = mainEl();
+    if (!m) return;
+    const saved = loadLayout();
+    if (saved) applyLayout(saved.left, saved.right, true);
+
+    $$('.resizer').forEach(rz => {
+      let drag = null;
+      rz.addEventListener('pointerdown', (e) => {
+        if (window.matchMedia('(max-width: 900px)').matches) return;
+        e.preventDefault();
+        const cur = layoutNow();
+        drag = { side: rz.dataset.side, x: e.clientX, left: cur.left, right: cur.right };
+        rz.classList.add('dragging');
+        document.body.classList.add('resizing');
+        try { rz.setPointerCapture(e.pointerId); } catch (err) { }
+      });
+      rz.addEventListener('pointermove', (e) => {
+        if (!drag) return;
+        const dx = e.clientX - drag.x;
+        if (drag.side === 'left') applyLayout(drag.left + dx, drag.right);
+        else applyLayout(drag.left, drag.right - dx);
+      });
+      const end = () => {
+        if (!drag) return;
+        drag = null;
+        rz.classList.remove('dragging');
+        document.body.classList.remove('resizing');
+        saveLayout();
+        fitStage();
+      };
+      rz.addEventListener('pointerup', end);
+      rz.addEventListener('pointercancel', end);
+      rz.addEventListener('lostpointercapture', end);
+
+      /* 더블클릭하면 기본 비율로 */
+      rz.addEventListener('dblclick', () => {
+        applyLayout(LEFT_BASE, 380);
+        saveLayout();
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      const l = layoutNow();
+      if (l) applyLayout(l.left, l.right, true);
+    });
+  }
+
   /* ---------- 시작 ---------- */
   function boot() {
     Editor.init();
@@ -638,6 +740,7 @@
 
     loadProgress();
     loadDrafts();
+    initResizers();
     renderMission(); renderTabs(); renderTools(); renderFlow(); renderPalette();
     loadTool(currentTool());
     fitStage();
