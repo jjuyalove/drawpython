@@ -133,7 +133,7 @@ window.LESSONS = [
     id: 's1',
     badge: '1',
     name: '도형 마스터',
-    sub: '원·사각형·삼각형·별',
+    sub: '원·사각형·삼각형·별·다각형',
     stage: 1,
     intro: '거북이에게 명령을 내려 도형을 그려요. 설명을 읽고 ← 빈 줄에 코드를 채운 뒤 실행해 보세요!',
     tools: [
@@ -170,9 +170,9 @@ t.color("tomato")
 t.circle(80)
 `,
         steps: [
-          { text: '펜 굵기를 4로 정했나요?', easy: '펜 굵기 정하기', blank: -1, cmd: 't.pensize(4)', test: 'pensize\\s*\\(\\s*4\\s*\\)' },
-          { text: '펜 색을 tomato로 바꿨나요?', easy: '펜 색 바꾸기', blank: -1, cmd: 't.color("tomato")', test: 'color\\s*\\(\\s*["\'](?:tomato|#ff6347)["\']' },
-          { text: '반지름 80짜리 원을 그렸나요?', easy: '동그라미 그리기', blank: -1, cmd: 't.circle(80)', test: 'circle\\s*\\(\\s*80\\s*\\)' }
+          { text: '펜 굵기를 4로 정했나요?', easy: '펜 굵기 정하기', blank: -1, cmd: 't.pensize(4)', at: '① 펜 굵기', why: 't.pensize(4) → 펜(선) 굵기를 4로! 숫자가 클수록 선이 두꺼워요.', test: 'pensize\\s*\\(\\s*4\\s*\\)' },
+          { text: '펜 색을 tomato로 바꿨나요?', easy: '펜 색 바꾸기', blank: -1, cmd: 't.color("tomato")', at: '② 펜 색을', why: 't.color("tomato") → 선 색을 토마토색으로 바꿔요. "red", "gold" 처럼 색 이름을 써요.', test: 'color\\s*\\(\\s*["\'](?:tomato|#ff6347)["\']' },
+          { text: '반지름 80짜리 원을 그렸나요?', easy: '동그라미 그리기', blank: -1, cmd: 't.circle(80)', at: '③ 반지름이', why: 't.circle(80) → 반지름이 80인 원을 그려요. 숫자가 클수록 큰 원이 돼요.', test: 'circle\\s*\\(\\s*80\\s*\\)' }
         ]
       },
       {
@@ -208,10 +208,10 @@ for i in range(4):
     t.left(90)
 `,
         steps: [
-          { text: '펜 색을 steelblue로 바꿨나요?', easy: '색 바꾸기', blank: -1, cmd: 't.color("steelblue")', test: 'color\\s*\\(\\s*["\'](?:steelblue|#4682b4)["\']' },
-          { text: '4번 반복했나요?', easy: '4번 반복하기', blank: 0, loop: '4번', loopHead: true, cmd: 'for i in range(4):', test: 'range\\s*\\(\\s*4\\s*\\)' },
-          { text: '한 변을 150만큼 그었나요?', easy: '앞으로 150 걷기', blank: 1, loop: '4번', cmd: 't.forward(150)', test: 'forward\\s*\\(\\s*150\\s*\\)' },
-          { text: '90도씩 꺾었나요?', easy: '왼쪽으로 꺾기', blank: 2, loop: '4번', cmd: 't.left(90)', test: '(?:left|right)\\s*\\(\\s*90\\s*\\)' }
+          { text: '펜 색을 steelblue로 바꿨나요?', easy: '색 바꾸기', blank: -1, cmd: 't.color("steelblue")', at: '① 펜 색을', why: 't.color("steelblue") → 선 색을 파란빛 강철색으로 바꿔요.', test: 'color\\s*\\(\\s*["\'](?:steelblue|#4682b4)["\']' },
+          { text: '4번 반복했나요?', easy: '4번 반복하기', blank: 0, loop: '4번', loopHead: true, cmd: 'for i in range(4):', why: 'for i in range(4): → 같은 일을 4번 반복해요. i는 0, 1, 2, 3 이 돼요.', test: 'range\\s*\\(\\s*4\\s*\\)' },
+          { text: '한 변을 150만큼 그었나요?', easy: '앞으로 150 걷기', blank: 1, loop: '4번', cmd: 't.forward(150)', why: 't.forward(150) → 지금 보는 방향으로 150만큼 걸어가며 선을 그어요.', test: 'forward\\s*\\(\\s*150\\s*\\)' },
+          { text: '90도씩 꺾었나요?', easy: '왼쪽으로 꺾기', blank: 2, loop: '4번', cmd: 't.left(90)', why: 't.left(90) → 왼쪽으로 90도 돌아요. 90 × 4 = 360도라서 네모가 딱 닫혀요.', test: '(?:left|right)\\s*\\(\\s*90\\s*\\)' }
         ]
       },
       {
@@ -247,10 +247,10 @@ for i in range(3):
     t.left(120)
 `,
         steps: [
-          { text: '펜 색을 seagreen으로 바꿨나요?', easy: '색 바꾸기', blank: -1, cmd: 't.color("seagreen")', test: 'color\\s*\\(\\s*["\'](?:seagreen|#2e8b57)["\']' },
-          { text: '3번 반복했나요?', easy: '3번 반복하기', blank: 0, loop: '3번', loopHead: true, cmd: 'for i in range(3):', test: 'range\\s*\\(\\s*3\\s*\\)' },
-          { text: '한 변을 180만큼 그었나요?', easy: '앞으로 180 걷기', blank: 1, loop: '3번', cmd: 't.forward(180)', test: 'forward\\s*\\(\\s*180\\s*\\)' },
-          { text: '120도씩 꺾었나요?', easy: '왼쪽으로 꺾기', blank: 2, loop: '3번', cmd: 't.left(120)', test: '(?:left|right)\\s*\\(\\s*120\\s*\\)' }
+          { text: '펜 색을 seagreen으로 바꿨나요?', easy: '색 바꾸기', blank: -1, cmd: 't.color("seagreen")', at: '① 펜 색을', why: 't.color("seagreen") → 선 색을 초록빛 바다색으로 바꿔요.', test: 'color\\s*\\(\\s*["\'](?:seagreen|#2e8b57)["\']' },
+          { text: '3번 반복했나요?', easy: '3번 반복하기', blank: 0, loop: '3번', loopHead: true, cmd: 'for i in range(3):', why: 'for i in range(3): → 같은 일을 3번 반복해요. i는 0, 1, 2 가 돼요.', test: 'range\\s*\\(\\s*3\\s*\\)' },
+          { text: '한 변을 180만큼 그었나요?', easy: '앞으로 180 걷기', blank: 1, loop: '3번', cmd: 't.forward(180)', why: 't.forward(180) → 한 변을 180만큼 길게 그어요.', test: 'forward\\s*\\(\\s*180\\s*\\)' },
+          { text: '120도씩 꺾었나요?', easy: '왼쪽으로 꺾기', blank: 2, loop: '3번', cmd: 't.left(120)', why: 't.left(120) → 120 × 3 = 360도! 삼각형은 120도씩 꺾어요.', test: '(?:left|right)\\s*\\(\\s*120\\s*\\)' }
         ]
       },
       {
@@ -286,10 +286,63 @@ for i in range(5):
     t.right(144)
 `,
         steps: [
-          { text: '펜 색을 gold로 바꿨나요?', easy: '색 바꾸기', blank: -1, cmd: 't.color("gold")', test: 'color\\s*\\(\\s*["\'](?:gold|#ffd700)["\']' },
-          { text: '5번 반복했나요?', easy: '5번 반복하기', blank: 0, loop: '5번', loopHead: true, cmd: 'for i in range(5):', test: 'range\\s*\\(\\s*5\\s*\\)' },
-          { text: '한 변을 160만큼 그었나요?', easy: '앞으로 160 걷기', blank: 1, loop: '5번', cmd: 't.forward(160)', test: 'forward\\s*\\(\\s*160\\s*\\)' },
-          { text: '144도씩 꺾었나요?', easy: '오른쪽으로 꺾기', blank: 2, loop: '5번', cmd: 't.right(144)', test: '(?:left|right)\\s*\\(\\s*144\\s*\\)' }
+          { text: '펜 색을 gold로 바꿨나요?', easy: '색 바꾸기', blank: -1, cmd: 't.color("gold")', at: '① 펜 색을', why: 't.color("gold") → 선 색을 금색으로 바꿔요.', test: 'color\\s*\\(\\s*["\'](?:gold|#ffd700)["\']' },
+          { text: '5번 반복했나요?', easy: '5번 반복하기', blank: 0, loop: '5번', loopHead: true, cmd: 'for i in range(5):', why: 'for i in range(5): → 같은 일을 5번 반복해요. 별은 5개의 꼭짓점이 필요해요.', test: 'range\\s*\\(\\s*5\\s*\\)' },
+          { text: '한 변을 160만큼 그었나요?', easy: '앞으로 160 걷기', blank: 1, loop: '5번', cmd: 't.forward(160)', why: 't.forward(160) → 별의 긴 선을 160만큼 그어요.', test: 'forward\\s*\\(\\s*160\\s*\\)' },
+          { text: '144도씩 꺾었나요?', easy: '오른쪽으로 꺾기', blank: 2, loop: '5번', cmd: 't.right(144)', why: 't.right(144) → 별은 오른쪽으로 144도씩 꺾어요. 144 × 5 = 720도!', test: '(?:left|right)\\s*\\(\\s*144\\s*\\)' }
+        ]
+      },
+      {
+        id: 's1-polygon',
+        emoji: '🔷',
+        name: '다각형 만들기',
+        sub: 'input()으로 각 개수',
+        file: '다각형그리기.py',
+        tip: '몇 각형인지 input()으로 물어보고 그 수만큼 반복해 그려요. 한 바퀴 360도를 꼭짓점 수로 나누면 한 번에 돌 각도가 나와요!',
+        code:
+`import turtle
+
+t = turtle.Turtle()
+t.speed(4)
+t.pensize(3)
+t.color("steelblue")
+
+# ✏️ 몇 각형을 그릴지 직접 입력받아요 (실행하면 입력창이 떠요)
+n = int(input("몇 각형을 그릴까요? (예: 5) "))
+
+# 한 바퀴는 360도! 꼭짓점 수(n)로 나누면 한 번에 돌 각도가 나와요
+angle = 360 / n
+
+# n번 반복: 한 변 긋기 → angle 만큼 돌기
+for i in range(____):
+    t.forward(____)      # 한 변의 길이 (예: 120)
+    t.left(angle)        # 360 / n 도씩 돌기
+
+print(n, "각형 완성!")   # 콘솔 창에 몇 각형인지 보여 줘요
+`,
+        solution:
+`import turtle
+
+t = turtle.Turtle()
+t.speed(4)
+t.pensize(3)
+t.color("steelblue")
+
+n = int(input("몇 각형을 그릴까요? (예: 5) "))
+
+angle = 360 / n
+
+for i in range(n):
+    t.forward(120)
+    t.left(angle)
+
+print(n, "각형 완성!")
+`,
+        steps: [
+          { text: '몇 각형인지 input()으로 입력받았나요?', easy: 'input()으로 입력받기', blank: -1, cmd: 'n = int(input("몇 각형? "))', at: '몇 각형을 그릴지 직접 입력', why: 'input() → 실행할 때 입력창이 떠서 값을 받아요. int(...)는 글자를 숫자로 바꿔요.', test: 'int\\s*\\(\\s*input\\s*\\(' },
+          { text: 'n번 반복했나요?', easy: 'n번 반복하기', blank: 0, loop: 'n번', loopHead: true, cmd: 'for i in range(n):', why: 'for i in range(n): → 내가 입력한 n번 만큼 반복해요. 5를 넣으면 5번!', test: 'range\\s*\\(\\s*n\\s*\\)' },
+          { text: '한 변을 그었나요?', easy: '한 변 긋기', blank: 1, loop: 'n번', cmd: 't.forward(120)', why: 't.forward(120) → 한 변을 120만큼 그어요.', test: 'forward\\s*\\(\\s*\\d+\\s*\\)' },
+          { text: '360 / n 도씩 돌았나요?', easy: '360/n 도 돌기', loop: 'n번', cmd: 't.left(angle)', why: 'angle = 360 / n → 한 바퀴 360도를 꼭짓점 수로 똑같이 나눈 각도예요.', test: 'left\\s*\\(\\s*angle\\s*\\)' }
         ]
       }
     ]
@@ -320,11 +373,11 @@ t.pensize(3)
 
 colors = ["red", "orange", "gold", "limegreen", "skyblue", "violet"]
 
-# 색을 하나씩 꺼내 6개의 꽃잎을 그려요
+# i는 0,1,2,3,4,5 로 바뀌어요 → 꽃잎 6장!
 for i in range(____):
-    t.color(colors[____])
-    t.circle(____)
-    t.right(____)
+    t.color(colors[____])   # i번째 색 꺼내기
+    t.circle(____)          # 꽃잎 크기
+    t.right(____)           # 조금씩 돌기
 `,
         solution:
 `import turtle
@@ -341,53 +394,10 @@ for i in range(6):
     t.right(60)
 `,
         steps: [
-          { text: '6번 반복했나요?', easy: '6번 반복하기', loop: '6번', loopHead: true, cmd: 'for i in range(6):', test: 'range\\s*\\(\\s*6\\s*\\)' },
-          { text: '색 목록에서 색을 꺼냈나요?', easy: '색 골라 쓰기', loop: '6번', cmd: 't.color(colors[i])', test: 'colors\\s*\\[\\s*i\\s*\\]' },
-          { text: '반지름 90 원을 그렸나요?', easy: '꽃잎 그리기', loop: '6번', cmd: 't.circle(90)', test: 'circle\\s*\\(\\s*90\\s*\\)' },
-          { text: '한 번에 60도씩 돌았나요?', easy: '60도 돌기', loop: '6번', cmd: 't.right(60)', test: '(?:left|right)\\s*\\(\\s*60\\s*\\)' }
-        ]
-      },
-      {
-        id: 's2-burst',
-        emoji: '🎆',
-        name: '색깔 불꽃',
-        sub: '점점 길게',
-        file: '색깔불꽃.py',
-        tip: 'i는 0,1,2… 로 커져요. 그래서 i * 12 를 쓰면 선이 점점 길어져요. 한 번에 30도씩 돌면 12개의 선이 둥글게 감기며 불꽃처럼 펼쳐져요. 색은 i % 5 로 5가지가 돌아가요.',
-        code:
-`import turtle
-
-t = turtle.Turtle()
-t.speed(0)
-t.pensize(2)
-
-colors = ["#ff6b6b", "#ffd43b", "#69db7c", "#4dabf7", "#da77f2"]
-
-# 12개의 선을 점점 길게, 색을 바꿔 가며 그려요
-for i in range(____):
-    t.color(colors[i % ____])
-    t.forward(20 + i * ____)
-    t.right(____)
-`,
-        solution:
-`import turtle
-
-t = turtle.Turtle()
-t.speed(0)
-t.pensize(2)
-
-colors = ["#ff6b6b", "#ffd43b", "#69db7c", "#4dabf7", "#da77f2"]
-
-for i in range(12):
-    t.color(colors[i % 5])
-    t.forward(20 + i * 12)
-    t.right(30)
-`,
-        steps: [
-          { text: '12번 반복했나요?', easy: '12번 반복하기', loop: '12번', loopHead: true, cmd: 'for i in range(12):', test: 'range\\s*\\(\\s*12\\s*\\)' },
-          { text: '색 5가지가 돌아가게 했나요?', easy: '색 돌려 쓰기', loop: '12번', cmd: 't.color(colors[i % 5])', test: 'i\\s*%\\s*5' },
-          { text: '선이 점점 길어지나요? (i * 12)', easy: '점점 길게 긋기', loop: '12번', cmd: 't.forward(20 + i * 12)', test: 'forward\\s*\\(\\s*20\\s*\\+\\s*i\\s*\\*\\s*12\\s*\\)' },
-          { text: '30도씩 꺾었나요?', easy: '30도 꺾기', loop: '12번', cmd: 't.right(30)', test: '(?:left|right)\\s*\\(\\s*30\\s*\\)' }
+          { text: '6번 반복했나요?', easy: '6번 반복하기', loop: '6번', loopHead: true, cmd: 'for i in range(6):', why: 'for i in range(6): → 꽃잎 6장을 만들기 위해 6번 반복해요. i는 0,1,2,3,4,5 가 돼요.', test: 'range\\s*\\(\\s*6\\s*\\)' },
+          { text: '색 목록에서 색을 꺼냈나요?', easy: '색 골라 쓰기', loop: '6번', cmd: 't.color(colors[i])', why: 'colors[i] → 색 목록에서 i번째 색을 꺼내요. i가 0이면 red, 1이면 orange!', test: 'colors\\s*\\[\\s*i\\s*\\]' },
+          { text: '반지름 90 원을 그렸나요?', easy: '꽃잎 그리기', loop: '6번', cmd: 't.circle(90)', why: 't.circle(90) → 반지름 90짜리 꽃잎(원)을 그려요.', test: 'circle\\s*\\(\\s*90\\s*\\)' },
+          { text: '한 번에 60도씩 돌았나요?', easy: '60도 돌기', loop: '6번', cmd: 't.right(60)', why: 't.right(60) → 60 × 6 = 360도! 6번 돌면 꽃잎이 딱 한 바퀴 돌아가요.', test: '(?:left|right)\\s*\\(\\s*60\\s*\\)' }
         ]
       },
       {
@@ -406,11 +416,11 @@ t.pensize(2)
 
 colors = ["#ff6b6b", "#ffd43b", "#69db7c", "#4dabf7", "#da77f2", "#ffa94d"]
 
-# 네모가 점점 커지며 돌아가는 미로!
+# i % 6 → i를 6으로 나눈 나머지! 0,1,2,3,4,5,0,1… 이렇게 6가지 색이 돌아가요
 for i in range(____):
     t.color(colors[i % 6])
-    t.forward(i * ____)
-    t.left(90)
+    t.forward(i * ____)   # i가 커질수록 선이 점점 길어져요
+    t.left(90)            # 네 번 꺾으면 다시 같은 방향!
 `,
         solution:
 `import turtle
@@ -427,9 +437,9 @@ for i in range(24):
     t.left(90)
 `,
         steps: [
-          { text: '24번 반복했나요?', easy: '24번 반복하기', blank: 0, loop: '24번', loopHead: true, cmd: 'for i in range(24):', test: 'range\\s*\\(\\s*24\\s*\\)' },
-          { text: '한 변이 점점 길어지나요? (i * 12)', easy: '점점 길게 긋기', blank: 1, loop: '24번', cmd: 't.forward(i * 12)', test: 'forward\\s*\\(\\s*i\\s*\\*\\s*12\\s*\\)' },
-          { text: '90도씩 꺾었나요?', easy: '90도 꺾기', blank: -1, loop: '24번', cmd: 't.left(90)', test: '(?:left|right)\\s*\\(\\s*90\\s*\\)' }
+          { text: '24번 반복했나요?', easy: '24번 반복하기', blank: 0, loop: '24번', loopHead: true, cmd: 'for i in range(24):', why: 'for i in range(24): → 네모를 24번 그어 나선 미로를 만들어요.', test: 'range\\s*\\(\\s*24\\s*\\)' },
+          { text: '한 변이 점점 길어지나요? (i * 12)', easy: '점점 길게 긋기', blank: 1, loop: '24번', cmd: 't.forward(i * 12)', why: 't.forward(i * 12) → i가 커질수록 선이 길어져요: 0, 12, 24, 36 … 나선 모양의 비밀!', test: 'forward\\s*\\(\\s*i\\s*\\*\\s*12\\s*\\)' },
+          { text: '90도씩 꺾었나요?', easy: '90도 꺾기', blank: -1, loop: '24번', cmd: 't.left(90)', why: 't.left(90) → 90도씩 꺾어요. 네 번 꺾으면 360도라서 다시 같은 방향이 돼요.', test: '(?:left|right)\\s*\\(\\s*90\\s*\\)' }
         ]
       },
       {
@@ -448,11 +458,11 @@ t.pensize(2)
 
 colors = ["#ff6b6b", "#ffd43b", "#69db7c", "#4dabf7", "#da77f2", "#ffa94d"]
 
-# 원을 조금씩 돌려 가며 36번 그려요
+# i % 6 → i를 6으로 나눈 나머지! 0~5가 반복되면서 6가지 색이 돌아가요
 for i in range(____):
     t.color(colors[i % 6])
-    t.circle(____)
-    t.right(____)
+    t.circle(____)     # 원의 크기
+    t.right(____)      # 조금씩 돌리면 원이 겹치며 꽃무늬가 돼요
 `,
         solution:
 `import turtle
@@ -469,46 +479,51 @@ for i in range(36):
     t.right(10)
 `,
         steps: [
-          { text: '36번 반복했나요?', easy: '36번 반복하기', loop: '36번', loopHead: true, cmd: 'for i in range(36):', test: 'range\\s*\\(\\s*36\\s*\\)' },
-          { text: '반지름 100 원을 그렸나요?', easy: '꽃잎 원 그리기', loop: '36번', cmd: 't.circle(100)', test: 'circle\\s*\\(\\s*100\\s*\\)' },
-          { text: '한 번에 10도씩 돌았나요?', easy: '10도씩 돌기', loop: '36번', cmd: 't.right(10)', test: '(?:left|right)\\s*\\(\\s*10\\s*\\)' }
+          { text: '36번 반복했나요?', easy: '36번 반복하기', blank: 0, loop: '36번', loopHead: true, cmd: 'for i in range(36):', why: 'for i in range(36): → 원을 36번 그려 꽃무늬를 만들어요.', test: 'range\\s*\\(\\s*36\\s*\\)' },
+          { text: '색을 돌려 가며 썼나요?', easy: '색 돌려 쓰기', loop: '36번', cmd: 't.color(colors[i % 6])', why: 'colors[i % 6] → i를 6으로 나눈 나머지! 0,1,2,3,4,5,0,1… 이렇게 6가지 색이 돌아가요.', test: 'colors\\s*\\[\\s*i\\s*%\\s*6\\s*\\]' },
+          { text: '반지름 100 원을 그렸나요?', easy: '꽃잎 원 그리기', blank: 1, loop: '36번', cmd: 't.circle(100)', why: 't.circle(100) → 반지름 100씩 큰 원을 그려요.', test: 'circle\\s*\\(\\s*100\\s*\\)' },
+          { text: '한 번에 10도씩 돌았나요?', easy: '10도씩 돌기', blank: 2, loop: '36번', cmd: 't.right(10)', why: 't.right(10) → 10도씩 조금씩 돌려요. 10 × 36 = 360도라서 꽃무늬가 딱 맞아요.', test: '(?:left|right)\\s*\\(\\s*10\\s*\\)' }
         ]
       }
     ]
   },
 
-  /* ─────────────────────────── 3단계 · 타로카드 명함 ─────────────────────────── */
+  /* ─────────────────────────── 3단계 · 나만의 명함 만들기 ─────────────────────────── */
   {
     id: 's3',
     badge: '3',
-    name: '타로 명함',
+    name: '나만의 명함 만들기',
     sub: '최종 미션',
     stage: 3,
-    intro: '테두리 → 회사명 → 스피로그래프 → 닉네임 → 학교-반번호이름 순서로 나만의 타로카드 명함을 완성해요. ____ 빈칸을 모두 채우면 클리어!',
+    intro: '테두리 → 회사명 → 스피로그래프 → 닉네임 → 학교-반번호이름 순서로 나만의 명함을 완성해요. # ✏️ 표시가 있는 줄만 바꾸면 내 명함이 돼요!',
     tools: [
       {
         id: 's3-card',
         emoji: '🎴',
-        name: '타로카드 명함',
+        name: '나만의 명함 만들기',
         sub: '5단계 완성',
-        file: '타로명함.py',
-        tip: '카드는 위에서부터 차례대로 만들어요. write()는 글자를, for + circle()은 가운데 스피로그래프를 담당해요.',
+        file: '나만의명함.py',
+        tip: '카드는 위에서부터 차례대로 만들어요. write()는 글자를, for + circle()은 가운데 스피로그래프를 담당해요. # ✏️ 표시 줄을 내 정보로 바꿔 보세요!',
         code:
 `import turtle
 
-# 🎴 나만의 타로카드 명함: 위에서부터 차례대로 채워요!
+# 🎴 나만의 명함 만들기
+# ✏️ 표시가 있는 줄만 바꾸면 내 명함이 완성돼요!
 t = turtle.Turtle()
 t.speed(0)
 t.hideturtle()
 
-# ══════ 1단계 · 테두리 ══════
-# 카드 액자 (금색 테두리 + 밤하늘 배경)
+# ══════ 1단계 · 카드 테두리 ══════
+# ✏️ 색상 수정: 테두리 색 / 카드 배경 색
+frame_color = "#d4af37"   # ✏️ 테두리 색 (금색)
+bg_color = "#1b1b2f"      # ✏️ 카드 배경 색 (밤하늘)
+
 t.penup()
 t.goto(-170, -240)
 t.pendown()
 t.pensize(6)
-t.pencolor("#d4af37")
-t.fillcolor("#1b1b2f")
+t.pencolor(frame_color)
+t.fillcolor(bg_color)
 t.begin_fill()
 for i in range(2):
     t.forward(340)
@@ -517,35 +532,36 @@ for i in range(2):
     t.left(90)
 t.end_fill()
 
-# ══════ 2단계 · 상단 회사명 ══════
+# ══════ 2단계 · 회사명 ══════
 t.penup()
 t.goto(0, 165)
 t.color("#f2d98d")
-t.write("____", align="center", font=("Arial", 24, "bold"))
+t.write("AI COMPANY", align="center", font=("Arial", 24, "bold"))   # ✏️ 회사명 수정
 
-# ══════ 3단계 · 가운데 스피로그래프 ══════
+# ══════ 3단계 · 가운데 스피로그래프 (2단계에서 배운 그 도형!) ══════
+# ✏️ 색상 수정: 스피로그래프 3가지 색
+colors = ["#ffd43b", "#ff8787", "#f2d98d"]
+
 t.penup()
 t.goto(0, 0)
 t.pendown()
 t.pensize(2)
-colors = ["#ffd43b", "#ff8787", "#f2d98d"]
 
-# 원을 조금씩 돌려 가며 겹쳐 그려요
-for i in range(____):
-    t.color(colors[i % 3])
-    t.circle(____)
-    t.right(____)
+# for 문은 준비해 뒀어요. 안쪽을 직접 채워 보세요!
+# 힌트: ① t.color(colors[i % 3])  ② t.circle(30)  ③ t.right(10)
+for i in range(36):
+    pass   # ✏️ 이 줄을 지우고 위 3줄을 채워요
 
 # ══════ 4단계 · 닉네임 ══════
 t.penup()
 t.goto(0, -95)
 t.color("white")
-t.write("____", align="center", font=("Arial", 22, "bold"))
+t.write("달빛여우", align="center", font=("Arial", 22, "bold"))   # ✏️ 닉네임 수정
 
 # ══════ 5단계 · 학교-반번호이름 ══════
 t.goto(0, -205)
 t.color("#9aa4c7")
-t.write("____", align="center", font=("Arial", 15, "normal"))
+t.write("왕선중-1-3-이름", align="center", font=("Arial", 15, "normal"))   # ✏️ 학교·반·이름 수정
 `,
         solution:
 `import turtle
@@ -554,7 +570,7 @@ t = turtle.Turtle()
 t.speed(0)
 t.hideturtle()
 
-# ══════ 1단계 · 테두리 ══════
+# ══════ 1단계 · 카드 테두리 ══════
 t.penup()
 t.goto(-170, -240)
 t.pendown()
@@ -569,11 +585,11 @@ for i in range(2):
     t.left(90)
 t.end_fill()
 
-# ══════ 2단계 · 상단 회사명 ══════
+# ══════ 2단계 · 회사명 ══════
 t.penup()
 t.goto(0, 165)
 t.color("#f2d98d")
-t.write("쭈야컴퍼니", align="center", font=("Arial", 24, "bold"))
+t.write("AI COMPANY", align="center", font=("Arial", 24, "bold"))
 
 # ══════ 3단계 · 가운데 스피로그래프 ══════
 t.penup()
@@ -596,14 +612,14 @@ t.write("달빛여우", align="center", font=("Arial", 22, "bold"))
 # ══════ 5단계 · 학교-반번호이름 ══════
 t.goto(0, -205)
 t.color("#9aa4c7")
-t.write("왕선중-1-3-이주영", align="center", font=("Arial", 15, "normal"))
+t.write("왕선중-1-3-이름", align="center", font=("Arial", 15, "normal"))
 `,
         /* 카드 도구는 단계(섹션)별로 체크해요 */
         sectioned: true,
         steps: [
           { text: '1단계 · 카드 테두리 액자가 있나요?', easy: '금색 액자 그리기', cmd: 't.forward(340) · t.left(90)', section: 1, test: 'begin_fill[\\s\\S]*end_fill' },
-          { text: '2단계 · 위쪽에 회사명을 넣었나요?', easy: '회사명 쓰기', cmd: 't.write("쏘옥컴퍼니", align="center", font=("Arial", 24, "bold"))', section: 2, test: 'write\\s*\\(\\s*"[^"_\\s][^"]*"' },
-          { text: '3단계 · 가운데에 스피로그래프를 그렸나요?', easy: '스피로그래프 그리기', cmd: 'for i in range(36): · t.circle(30) · t.right(10)', section: 3, test: 'range\\s*\\(\\s*36\\s*\\)' },
+          { text: '2단계 · 위쪽에 회사명을 넣었나요? (AI COMPANY)', easy: '회사명 쓰기', cmd: 't.write("AI COMPANY", align="center", font=("Arial", 24, "bold"))', section: 2, test: 'write\\s*\\(\\s*"[^"_\\s][^"]*"' },
+          { text: '3단계 · 가운데 스피로그래프를 그렸나요?', easy: '스피로그래프 그리기', cmd: 't.color(colors[i % 3]) · t.circle(30) · t.right(10)', section: 3, test: 'range\\s*\\(\\s*36\\s*\\)[\\s\\S]*circle\\s*\\(' },
           { text: '4단계 · 닉네임을 넣었나요?', easy: '닉네임 쓰기', cmd: 't.write("달빛여우", ...)', section: 4, test: 'write\\s*\\(\\s*"[^"_\\s][^"]*"' },
           { text: '5단계 · 학교-반번호이름을 넣었나요?', easy: '학교·이름 쓰기', cmd: 't.write("왕선중-1-3-이름", ...)', section: 5, test: 'write\\s*\\(\\s*"[^"_\\s][^"]*"' }
         ]
@@ -695,12 +711,20 @@ window.CHEATSHEET = [
     emoji: '✍️', name: '글자(크기·굵기·정렬)',
     items: [
       { t: '글자 쓰기 (기본)', d: '거북이가 있는 자리에 글자를 써요.', ex: 't.write("안녕!")' },
-      { t: '크기·굵기·정렬 한 번에', d: 'font=("폰트", 크기, 굵기) · align=정렬. 크기는 숫자를 키우면 커지고, 굵기는 "bold"(굵게) 또는 "normal"(보통).', ex: 't.write("타로 명함", align="center", font=("맑은 고딕", 18, "bold"))' },
+      { t: '크기·굵기·정렬 한 번에', d: 'font=("폰트", 크기, 굵기) · align=정렬. 크기는 숫자를 키우면 커지고, 굵기는 "bold"(굵게) 또는 "normal"(보통).', ex: 't.write("나만의 명함", align="center", font=("맑은 고딕", 18, "bold"))' },
       { t: '글자 크기 비교', d: '12는 작게, 30은 아주 크게. 필요한 숫자를 골라 쓰세요.', ex: 't.write("작은 글자", font=("Arial", 12, "normal"))\nt.penup()\nt.goto(0, -60)\nt.pendown()\nt.write("큰 글자", font=("Arial", 30, "bold"))' },
       { t: '굵게 / 보통', d: '"bold"는 굵게, "normal"은 보통 두께예요.', ex: 't.write("굵은 글자", font=("Arial", 20, "bold"))\nt.penup()\nt.goto(0, -50)\nt.pendown()\nt.write("보통 글자", font=("Arial", 20, "normal"))' },
       { t: '정렬 3가지', d: 'left는 왼쪽, center는 가운데, right는 오른쪽 기준으로 글자가 놓여요.', ex: 't.write("왼쪽", align="left")\nt.write("가운데", align="center")\nt.write("오른쪽", align="right")' },
       { t: '글자 색 바꾸기', d: 't.color()로 색을 바꾼 다음 write()를 쓰면 글자에도 그 색이 입혀져요.', ex: 't.color("white")\nt.write("하얀 글자", align="center", font=("Arial", 20, "bold"))' },
       { t: '두 줄로 쓰기', d: '문자열 안에서 \\n 을 넣으면 줄이 바뀌어요.', ex: 't.write("첫째 줄\\n둘째 줄", align="center", font=("Arial", 16, "normal"))' }
+    ]
+  },
+  {
+    emoji: '⌨️', name: '입력받기(input)',
+    items: [
+      { t: '값 입력받기', d: 'input()을 쓰면 실행할 때 입력창이 떠요. 괄호 안 글자는 입력창에 보이는 질문이에요.', ex: 'name = input("이름을 입력하세요: ")\nprint("안녕,", name)' },
+      { t: '숫자로 입력받기', d: 'input()은 항상 글자로 받아요. 숫자 계산을 하려면 int()로 감싸 주세요.', ex: 'n = int(input("몇 각형을 그릴까요? "))\nprint(n, "각형")' },
+      { t: '입력받은 수만큼 반복', d: '입력받은 n을 range()에 넣으면 그 수만큼 반복해요.', ex: 'n = int(input("몇 번? "))\nfor i in range(n):\n    print(i)' }
     ]
   },
   {

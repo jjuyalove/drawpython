@@ -11,8 +11,7 @@
     toolByTab: { free: 'free-empty', s1: 's1-circle', s2: 's2-flower', s3: 's3-card' },
     drafts: {},
     progress: { s1: {}, s2: {}, s3: { done: false } },
-    hints: false,
-    guideOpen: { print: true, turtle: false },
+    guideOpen: { print: false, turtle: false },
     font: 14,
     lastEval: null,
     mtab: 'tools'
@@ -125,12 +124,12 @@
     const stages = [
       { id: 's1', n: '1', name: '도형 마스터' },
       { id: 's2', n: '2', name: '반복 아티스트' },
-      { id: 's3', n: '3', name: '타로 명함' }
+      { id: 's3', n: '3', name: '나만의 명함' }
     ];
     pills.innerHTML = stages.map(s => {
       const done = isStageCleared(s.id);
       const active = state.tabId === s.id;
-      return '<button class="stage-pill' + (done ? ' done' : '') + (active ? ' active' : '') + '" data-stage="' + s.id + '">' +
+      return '<button class="stage-pill c' + s.n + (done ? ' done' : '') + (active ? ' active' : '') + '" data-stage="' + s.id + '">' +
         '<span class="num">' + (done ? '✓' : s.n) + '</span><span>' + s.name + '</span></button>';
     }).join('');
     $$('.stage-pill', pills).forEach(b => b.addEventListener('click', () => selectTab(b.dataset.stage)));
@@ -146,8 +145,9 @@
     tabs.innerHTML = LESSONS.map(s => {
       const done = s.stage > 0 && isStageCleared(s.id);
       const active = state.tabId === s.id;
+      const badgeCls = s.stage > 0 ? ('c' + s.stage) : 'free';
       return '<button class="tab' + (active ? ' active' : '') + '" data-tab="' + s.id + '">' +
-        '<b>' + s.badge + ' ' + s.name + (done ? ' ✓' : '') + '</b><span>' + s.sub + '</span></button>';
+        '<b><span class="tbadge ' + badgeCls + '">' + s.badge + '</span>' + s.name + (done ? ' ✓' : '') + '</b><span>' + s.sub + '</span></button>';
     }).join('');
     $$('.tab', tabs).forEach(b => b.addEventListener('click', () => selectTab(b.dataset.tab)));
   }
@@ -276,18 +276,9 @@
     }));
 
     const foot = $('#flow-foot');
-    foot.innerHTML = '<button class="mini" id="hint-btn">💡 힌트 ' + (state.hints ? '숨기기' : '보기') + '</button>' +
-      '<button class="mini" id="guide-cheat-btn">📖 명령어 사전</button>';
-    const hb = $('#hint-btn');
-    if (hb) hb.addEventListener('click', () => {
-      state.hints = !state.hints;
-      document.body.classList.toggle('hints', state.hints);
-      renderFlow();
-    });
+    foot.innerHTML = '<button class="mini" id="guide-cheat-btn">📖 명령어 사전</button>';
     const cb = $('#guide-cheat-btn');
     if (cb) cb.addEventListener('click', openCheat);
-
-    renderHintBox(tool);
   }
 
   function renderFlow() {
@@ -311,26 +302,24 @@
         if (!st) return;
         li.addEventListener('click', () => {
           if (tool.sectioned && st.section) { withEditor(() => Editor.scrollToSection(st.section)); return; }
-          if (stepOk(tool, st, Editor.getValue())) return;
-          const b = (typeof st.blank === 'number') ? st.blank : i;   // 어느 빈칸으로 갈지 (단계와 빈칸이 1:1이 아닌 예제가 있음)
-          if (b >= 0) withEditor(() => Editor.focusBlank(b));
+          withEditor(() => {
+            const r = Editor.focusStep(st);
+            if (r && r.added) toast('💡 ' + r.line + '번 줄에 쉬운 설명 주석을 달았어요!', 'gold');
+          });
         });
       });
     }
 
     const foot = $('#flow-foot');
     const solved = isToolSolved(tool);
-    let html = '<button class="mini" id="hint-btn">💡 힌트 ' + (state.hints ? '숨기기' : '보기') + '</button>';
+    let html = '';
     if (tool && tool.steps.length) html += '<button class="mini" id="solve-btn">정답 채우기</button>';
     if (solved) html += '<button class="mini primary" id="next-btn">다음 단계 →</button>';
+    html += '<button class="mini" id="flow-cheat-btn">📖 명령어 사전</button>';
     foot.innerHTML = html;
 
-    const hb = $('#hint-btn');
-    if (hb) hb.addEventListener('click', () => {
-      state.hints = !state.hints;
-      document.body.classList.toggle('hints', state.hints);
-      renderFlow();
-    });
+    const cb2 = $('#flow-cheat-btn');
+    if (cb2) cb2.addEventListener('click', openCheat);
     const sb = $('#solve-btn');
     if (sb) sb.addEventListener('click', async () => {
       if (!(await askConfirm('이 예제의 정답 코드로 채울까요?\n지금 쓴 코드는 사라져요.', '정답 채우기'))) return;
@@ -341,8 +330,6 @@
     });
     const nb = $('#next-btn');
     if (nb) nb.addEventListener('click', goNextStage);
-
-    renderHintBox(tool);
   }
 
   function isToolSolved(tool) {
@@ -353,19 +340,6 @@
       if (p && p[tool.id]) return true;
     }
     return false;
-  }
-
-  function renderHintBox(tool) {
-    const box = $('#hintbox');
-    if (!box) return;
-    let rows = '';
-    if (tool && tool.steps.length) {
-      rows = tool.steps.filter(s => s.cmd).map(s => '<li>' + escapeHtml(s.cmd) + '</li>').join('');
-    } else {
-      rows = ['print("Hello Python")', 'import turtle', 't = turtle.Turtle()', 't.forward(100)', 't.right(90)', 't.circle(50)']
-        .map(x => '<li>' + escapeHtml(x) + '</li>').join('');
-    }
-    box.innerHTML = '<h4>💡 이 예제에 쓰는 명령어</h4><ul>' + rows + '</ul>';
   }
 
   const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -392,6 +366,36 @@
       box.addEventListener('click', onBack);
     });
   }
+
+  /* 인페이지 입력창 (input() 대회) — 확인을 누르면 입력한 문자열을 돌려준다 */
+  function askInput(prompt) {
+    return new Promise((resolve) => {
+      const box = $('#ask-input');
+      const field = $('#ask-input-field');
+      if (!box || !field) { resolve(window.prompt(prompt || '') || ''); return; }
+      $('#ask-input-text').textContent = prompt || '값을 입력하세요';
+      field.value = '';
+      box.classList.add('open');
+      setTimeout(() => field.focus(), 30);
+      const done = (v) => {
+        box.classList.remove('open');
+        field.removeEventListener('keydown', onKey);
+        $('#ask-input-yes').removeEventListener('click', onYes);
+        $('#ask-input-no').removeEventListener('click', onNo);
+        resolve(v);
+      };
+      const onYes = () => done(field.value);
+      const onNo = () => done('');
+      const onKey = (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); onYes(); }
+        else if (e.key === 'Escape') { e.preventDefault(); onNo(); }
+      };
+      field.addEventListener('keydown', onKey);
+      $('#ask-input-yes').addEventListener('click', onYes);
+      $('#ask-input-no').addEventListener('click', onNo);
+    });
+  }
+  window.askInput = askInput;
 
   /* ---------- 색상 팔레트 ---------- */
   /* 색상 코드는 에디터에 자동으로 넣지 않고 클립보드로만 복사한다 (학생이 직접 붙여넣기) */
@@ -434,6 +438,27 @@
                : '📋 복사가 안 됐어요. 코드를 직접 적어 주세요: ' + code,
             ok ? 'green' : 'gold');
     }));
+
+    /* 커스텀 색상: 색을 고르면 코드가 바로 복사된다 */
+    const pick = $('#custom-color');
+    const hexBox = $('#custom-hex');
+    const copyBtn = $('#custom-copy');
+    if (!pick || !hexBox || !copyBtn) return;
+    const codeOf = () => '"' + pick.value + '"';
+    const showHex = () => { hexBox.textContent = codeOf(); };
+    showHex();
+    pick.addEventListener('input', async () => {
+      showHex();
+      const ok = await copyText(codeOf());
+      toast(ok ? '📋 내 색 ' + codeOf() + ' 복사했어요! 붙여넣기(Ctrl+V)'
+               : '🎨 내 색 ' + codeOf() + ' — 복사가 안 됐으면 아래 버튼을 눌러 주세요',
+            ok ? 'green' : 'gold');
+    });
+    copyBtn.addEventListener('click', async () => {
+      const ok = await copyText(codeOf());
+      toast(ok ? '📋 ' + codeOf() + ' 복사했어요!' : '복사가 안 됐어요. 직접 적어 주세요: ' + codeOf(),
+            ok ? 'green' : 'gold');
+    });
   }
 
   /* ---------- 탭/도구 선택 ---------- */
@@ -575,10 +600,10 @@
     renderMission(); renderTabs(); renderTools(); renderFlow(); updateStepMarks();
 
     if (stage.id === 's3') {
-      Console.ok('🎉 최종 클리어! 나만의 타로카드 명함 완성!');
+      Console.ok('🎉 최종 클리어! 나만의 명함 완성!');
       Console.tip('오른쪽 [🖼 PNG 저장]을 눌러 작품을 간직하세요.');
       confetti(90);
-      toast('🎉 3단계 클리어! 타로 명함 완성!', 'gold');
+      toast('🎉 3단계 클리어! 나만의 명함 완성!', 'gold');
       $('#btn-save').classList.add('pulse');
     } else if (alreadyCleared) {
       Console.ok('✓ ' + tool.name + ' 완성! 다른 도구도 도전해 보세요.');
@@ -626,6 +651,8 @@
     if (avail < 60) return;
     const s = Math.min(avail / 760, 1);
     stage.style.transform = 'scale(' + s + ')';
+    const grid = document.getElementById('grid');
+    if (grid) grid.style.transform = 'scale(' + s + ')';
     fit.style.width = (760 * s) + 'px';
     fit.style.height = (560 * s) + 'px';
   }
@@ -898,19 +925,35 @@
     $('#btn-run').addEventListener('click', runNow);
     $('#btn-stop').addEventListener('click', () => Runner.stop());
     $('#btn-reset-progress').addEventListener('click', async () => {
-      if (!(await askConfirm('진행도와 작성한 코드를 모두 지울까요?\n다음 학생이 처음부터 시작할 수 있어요.', '모두 지우기'))) return;
+      if (!(await askConfirm('미션을 처음부터 새로 시작할까요?\n진행도와 작성한 코드가 모두 지워져요.', '🔄 새로 시작'))) return;
       state.progress = { s1: {}, s2: {}, s3: { done: false } };
       state.drafts = {};
+      state.toolByTab = { free: 'free-empty', s1: 's1-circle', s2: 's2-flower', s3: 's3-card' };
       try {
         localStorage.removeItem(STORE_KEY);
         localStorage.removeItem(DRAFT_KEY);
       } catch (e) { }
-      selectTab('free');
-      state.toolByTab = { free: 'free-empty', s1: 's1-circle', s2: 's2-flower', s3: 's3-card' };
+      state.tabId = 'free';
       state.toolId = 'free-empty';
       loadTool(toolOf('free-empty'));
+      Runner.resetStage();
+      Console.clear();
+      Console.sys('🔄 미션을 새로 시작해요! 왼쪽에서 미션을 골라 보세요.');
       renderMission(); renderTabs(); renderTools(); renderFlow();
-      toast('진행도와 코드를 초기화했어요. 새로 시작!', 'green');
+      updateStepMarks();
+      toast('진행도와 코드를 새로 시작해요!', 'green');
+    });
+    /* 🧹 에디터 전체 지우기 — 템플릿 복원(↺)과 달리 완전히 빈 종이로 */
+    $('#btn-clear-all').addEventListener('click', async () => {
+      if (!(await askConfirm('에디터의 코드를 전부 지울까요?\n처음부터 다시 쓸 수 있어요.', '🧹 전체 지우기'))) return;
+      Editor.setValue('');
+      state.drafts[state.toolId] = '';
+      saveDraftsSoon();
+      Runner.resetStage();
+      Console.clear();
+      Console.sys('🧹 에디터를 비었어요. 빈 종이에 새로 써 보세요!');
+      updateStepMarks();
+      toast('에디터를 전부 지웠어요', '');
     });
     $('#btn-reset').addEventListener('click', async () => {
       const tool = currentTool();

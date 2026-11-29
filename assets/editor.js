@@ -202,6 +202,96 @@
       return true;
     },
 
+    /* 한 줄에서 따옴표 밖의 # 부터 잘라낸다 (주석 제거) */
+    stripLine(line) {
+      let q = null;
+      for (let i = 0; i < line.length; i++) {
+        const c = line[i];
+        if (q) {
+          if (c === '\\') { i++; continue; }
+          if (c === q) q = null;
+        } else if (c === '"' || c === "'") q = c;
+        else if (c === '#') return line.slice(0, i);
+      }
+      return line;
+    },
+
+    /* 코드 흐름 카드를 누르면 '그 단계의 진짜 줄'로 이동한다.
+       - step.test 로 실제 그 줄을 찾고 (엉뚱한 줄로 가지 않게)
+       - 아직 안 쓴 줄이면 step.cmd 의 명령어 이름으로, 그것도 없으면 step.at 표시 다음 빈 줄로
+       - step.why 가 있으면 그 줄 위에 '# 💡 ...' 쉬운 설명 주석을 달아 준다 (한 번만) */
+    focusStep(step) {
+      if (!step) return false;
+      const rx = (s) => { try { return new RegExp(s, 'i'); } catch (e) { return null; } };
+      const lines = () => this.ta.value.split('\n');
+      const find = (re) => {
+        if (!re) return -1;
+        const L = lines();
+        for (let i = 0; i < L.length; i++) {
+          const code = this.stripLine(L[i]);
+          if (!code.trim()) continue;
+          if (re.test(code)) return i;
+        }
+        return -1;
+      };
+      const esc = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+      let idx = find(rx(step.test));
+      if (idx < 0 && step.cmd) {
+        const cmd = String(step.cmd).trim();
+        if (/^for\b/i.test(cmd)) idx = find(rx('for\\s+\\w+\\s+in\\s+range\\s*\\('));
+        else {
+          const m = cmd.match(/([A-Za-z_][A-Za-z0-9_]*)\s*\(/);
+          if (m) idx = find(rx(esc(m[1]) + '\\s*\\('));
+        }
+      }
+      if (idx < 0 && step.at) {
+        const L = lines();
+        for (let i = 0; i < L.length; i++) {
+          if (L[i].indexOf(step.at) < 0) continue;
+          for (let j = i + 1; j < L.length; j++) {
+            const code = this.stripLine(L[j]);
+            if (code.trim() === '') { idx = j; break; }
+            if (L[j].trim().charAt(0) === '#') continue;
+            break;
+          }
+          if (idx >= 0) break;
+        }
+      }
+      if (idx < 0) {
+        if (typeof step.blank === 'number' && step.blank >= 0) return this.focusBlank(step.blank);
+        return false;
+      }
+
+      /* 그 줄 위에 쉬운 설명 주석 달기 */
+      let added = false;
+      if (step.why) {
+        const L = lines();
+        const indent = (L[idx].match(/^[ \t]*/) || [''])[0];
+        const comment = indent + '# 💡 ' + step.why;
+        if (L[idx].indexOf('💡') < 0 && this.ta.value.indexOf(comment.trim()) < 0) {
+          L.splice(idx, 0, comment);
+          this.ta.value = L.join('\n');
+          this.render();
+          idx += 1;
+          added = true;
+        }
+      }
+
+      const L = lines();
+      const line = L[idx] || '';
+      let pos = 0;
+      for (let i = 0; i < idx; i++) pos += L[i].length + 1;
+      this.ta.focus();
+      const b = line.indexOf('____');
+      if (b >= 0) this.ta.setSelectionRange(pos + b, pos + b + 4);
+      else this.ta.setSelectionRange(pos + line.length, pos + line.length);
+      this.scrollToLine(idx);
+      this.render();
+      this.updateCursor();
+      return { ok: true, added: added, line: idx + 1 };
+    },
+
     scrollToLine(line) {
       const lh = this.lineHeight();
       this.ta.scrollTop = Math.max(0, line * lh - this.ta.clientHeight / 3);

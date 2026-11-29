@@ -64,8 +64,11 @@
           __future__: Sk.python3,
           execLimit: DEFAULT_LIMIT,
           yieldLimit: 4000,
-          inputfun: () => '',
-          inputfunTakesPrompt: false,
+          /* input() → 화면 안 입력창(#ask-input)으로 값을 받는다 (비동기 Suspension 지원) */
+          inputfun: (prompt) => (window.askInput
+            ? window.askInput(prompt || '값을 입력하세요')
+            : Promise.resolve('')),
+          inputfunTakesPrompt: true,
           killableWhile: true,
           killableFor: true
         });
