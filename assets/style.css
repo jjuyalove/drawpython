@@ -15,7 +15,7 @@
   --red:#f03e3e;
   --red-soft:#fff0f0;
   --shadow:0 6px 20px rgba(29,36,51,.07), 0 1px 2px rgba(29,36,51,.05);
-  --mono:'Consolas','D2Coding','DejaVu Sans Mono','Courier New',monospace;
+  --mono:'Consolas','D2Coding','Malgun Gothic','Apple SD Gothic Neo','DejaVu Sans Mono','Courier New',monospace;
   --sans:'Pretendard','Malgun Gothic','Apple SD Gothic Neo',system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box}
