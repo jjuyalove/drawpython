@@ -3,6 +3,7 @@
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const STORE_KEY = 'ptl_progress_v1';
+  const DRAFT_KEY = 'ptl_drafts_v1';
 
   const state = {
     tabId: 'free',
@@ -48,6 +49,23 @@
   }
   function saveProgress() {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(state.progress)); } catch (e) { }
+  }
+  function saveDrafts() {
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(state.drafts)); } catch (e) { }
+  }
+  let draftTimer = null;
+  function saveDraftsSoon() {
+    clearTimeout(draftTimer);
+    draftTimer = setTimeout(saveDrafts, 400);
+  }
+  function loadDrafts() {
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (raw) {
+        const d = JSON.parse(raw);
+        if (d && typeof d === 'object') state.drafts = d;
+      }
+    } catch (e) { }
   }
 
   /* ---------- 도우미 ---------- */
@@ -209,6 +227,8 @@
     if (sb) sb.addEventListener('click', async () => {
       if (!(await askConfirm('이 예제의 정답 코드로 채울까요?\n지금 쓴 코드는 사라져요.', '정답 채우기'))) return;
       Editor.setValue(tool.solution);
+      state.drafts[tool.id] = tool.solution;
+      saveDraftsSoon();
       toast('정답 코드를 채웠어요. 실행해 보세요!', '');
     });
     const nb = $('#next-btn');
@@ -281,6 +301,7 @@
   function selectTab(tabId) {
     if (state.tabId === tabId) return;
     state.drafts[state.toolId] = Editor.getValue();
+    saveDraftsSoon();
     state.tabId = tabId;
     const stage = stageOf(tabId);
     const toolId = state.toolByTab[tabId] || stage.tools[0].id;
@@ -293,6 +314,7 @@
   function selectTool(toolId) {
     if (state.toolId === toolId) return;
     state.drafts[state.toolId] = Editor.getValue();
+    saveDraftsSoon();
     state.toolByTab[state.tabId] = toolId;
     state.toolId = toolId;
     loadTool(toolOf(toolId));
@@ -483,6 +505,7 @@
     $('#btn-stop').disabled = true;
 
     loadProgress();
+    loadDrafts();
     renderMission(); renderTabs(); renderTools(); renderFlow(); renderPalette();
     loadTool(currentTool());
     fitStage();
@@ -510,6 +533,7 @@
       if (!(await askConfirm('이 예제의 처음 코드로 되돌릴까요?', '되돌리기'))) return;
       state.drafts[tool.id] = tool.code;
       Editor.setValue(tool.code);
+      saveDraftsSoon();
       Console.clear();
       Runner.resetStage();
       updateStepMarks();
@@ -540,6 +564,7 @@
     /* 에디터 입력 → 임시저장 + 빈칸 표시 */
     document.getElementById('code').addEventListener('input', () => {
       if (currentTool()) state.drafts[currentTool().id] = Editor.getValue();
+      saveDraftsSoon();
     });
 
     /* 시작 안내 */
@@ -558,7 +583,14 @@
       '<p>· 코드를 실행하려면 <b>Ctrl + Enter</b> 또는 <b>[▶ 실행]</b> 버튼.</p>' +
       '<p>· 들여쓰기는 <b>Tab</b> 키. <b>:</b> 로 끝나는 줄에서 Enter를 누르면 자동으로 4칸 들여쓰기 돼요.</p>' +
       '<p>· 색은 왼쪽 아래 색상 팔레트를 누르면 커서 자리에 바로 들어가요.</p>' +
-      '<p>· 실수해도 괜찮아요. [↺] 버튼을 누르면 예제 처음 코드로 돌아가요.</p>';
+      '<p>· 실수해도 괜찮아요. [↺] 버튼을 누르면 예제 처음 코드로 돌아가요.</p>' +
+      '<h5>🧑‍🏫 선생님 수업 팁</h5>' +
+      '<p>· <b>수업 흐름</b>: 미션 1(도형) → 2(반복·색) → 3(타로 명함). 한 도구는 10~15분이면 충분해요.</p>' +
+      '<p>· <b>시연</b>할 때는 [정답 채우기]로 완성 코드를 띄우고 [▶ 실행]을 눌러 보여 주세요. 학생 화면은 그대로 두고 선생님 PC에서만 써도 됩니다.</p>' +
+      '<p>· <b>막히는 학생</b>: 왼쪽 [💡 힌트 보기]로 명령어를 보여 주고, 그래도 안 되면 빨간 단계를 눌러 그 빈칸으로 커서를 이동시켜 주세요.</p>' +
+      '<p>· <b>작품 저장</b>: 명함을 완성하면 [🖼 PNG 저장] → 다운로드 폴더에 저장돼요.</p>' +
+      '<p>· <b>진행도</b>는 그 PC의 브라우저에 저장됩니다. 다른 PC로 옮기면 처음부터 시작해요.</p>' +
+      '<p>· <b>프로젝터</b>에서는 [A+]로 글자를 키우고, [⛶] 대신 브라우저 전체화면(F11)을 쓰면 크게 보여 줄 수 있어요.</p>';
     $('#modal').classList.add('open');
   }
 
