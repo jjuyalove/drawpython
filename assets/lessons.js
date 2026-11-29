@@ -120,9 +120,9 @@ t.color("tomato")
 t.circle(80)
 `,
         steps: [
-          { text: '펜 굵기를 4로 정했나요?', cmd: 't.pensize(4)', test: 'pensize\\s*\\(\\s*4\\s*\\)' },
-          { text: '펜 색을 tomato로 바꿨나요?', cmd: 't.color("tomato")', test: 'color\\s*\\(\\s*["\'](?:tomato|#ff6347)["\']' },
-          { text: '반지름 80짜리 원을 그렸나요?', cmd: 't.circle(80)', test: 'circle\\s*\\(\\s*80\\s*\\)' }
+          { text: '펜 굵기를 4로 정했나요?', easy: '펜 굵기 정하기', cmd: 't.pensize(4)', test: 'pensize\\s*\\(\\s*4\\s*\\)' },
+          { text: '펜 색을 tomato로 바꿨나요?', easy: '펜 색 바꾸기', cmd: 't.color("tomato")', test: 'color\\s*\\(\\s*["\'](?:tomato|#ff6347)["\']' },
+          { text: '반지름 80짜리 원을 그렸나요?', easy: '동그라미 그리기', cmd: 't.circle(80)', test: 'circle\\s*\\(\\s*80\\s*\\)' }
         ]
       },
       {
@@ -158,10 +158,10 @@ for i in range(4):
     t.left(90)
 `,
         steps: [
-          { text: '펜 색을 steelblue로 바꿨나요?', cmd: 't.color("steelblue")', test: 'color\\s*\\(\\s*["\'](?:steelblue|#4682b4)["\']' },
-          { text: '4번 반복했나요?', cmd: 'for i in range(4):', test: 'range\\s*\\(\\s*4\\s*\\)' },
-          { text: '한 변을 150만큼 그었나요?', cmd: 't.forward(150)', test: 'forward\\s*\\(\\s*150\\s*\\)' },
-          { text: '90도씩 꺾었나요?', cmd: 't.left(90)', test: '(?:left|right)\\s*\\(\\s*90\\s*\\)' }
+          { text: '펜 색을 steelblue로 바꿨나요?', easy: '색 바꾸기', cmd: 't.color("steelblue")', test: 'color\\s*\\(\\s*["\'](?:steelblue|#4682b4)["\']' },
+          { text: '4번 반복했나요?', easy: '4번 반복하기', loop: '4번', loopHead: true, cmd: 'for i in range(4):', test: 'range\\s*\\(\\s*4\\s*\\)' },
+          { text: '한 변을 150만큼 그었나요?', easy: '앞으로 150 걷기', loop: '4번', cmd: 't.forward(150)', test: 'forward\\s*\\(\\s*150\\s*\\)' },
+          { text: '90도씩 꺾었나요?', easy: '왼쪽으로 꺾기', loop: '4번', cmd: 't.left(90)', test: '(?:left|right)\\s*\\(\\s*90\\s*\\)' }
         ]
       },
       {
@@ -197,10 +197,10 @@ for i in range(3):
     t.left(120)
 `,
         steps: [
-          { text: '펜 색을 seagreen으로 바꿨나요?', cmd: 't.color("seagreen")', test: 'color\\s*\\(\\s*["\'](?:seagreen|#2e8b57)["\']' },
-          { text: '3번 반복했나요?', cmd: 'for i in range(3):', test: 'range\\s*\\(\\s*3\\s*\\)' },
-          { text: '한 변을 180만큼 그었나요?', cmd: 't.forward(180)', test: 'forward\\s*\\(\\s*180\\s*\\)' },
-          { text: '120도씩 꺾었나요?', cmd: 't.left(120)', test: '(?:left|right)\\s*\\(\\s*120\\s*\\)' }
+          { text: '펜 색을 seagreen으로 바꿨나요?', easy: '색 바꾸기', cmd: 't.color("seagreen")', test: 'color\\s*\\(\\s*["\'](?:seagreen|#2e8b57)["\']' },
+          { text: '3번 반복했나요?', easy: '3번 반복하기', loop: '3번', loopHead: true, cmd: 'for i in range(3):', test: 'range\\s*\\(\\s*3\\s*\\)' },
+          { text: '한 변을 180만큼 그었나요?', easy: '앞으로 180 걷기', loop: '3번', cmd: 't.forward(180)', test: 'forward\\s*\\(\\s*180\\s*\\)' },
+          { text: '120도씩 꺾었나요?', easy: '왼쪽으로 꺾기', loop: '3번', cmd: 't.left(120)', test: '(?:left|right)\\s*\\(\\s*120\\s*\\)' }
         ]
       },
       {
@@ -236,10 +236,10 @@ for i in range(5):
     t.right(144)
 `,
         steps: [
-          { text: '펜 색을 gold로 바꿨나요?', cmd: 't.color("gold")', test: 'color\\s*\\(\\s*["\'](?:gold|#ffd700)["\']' },
-          { text: '5번 반복했나요?', cmd: 'for i in range(5):', test: 'range\\s*\\(\\s*5\\s*\\)' },
-          { text: '한 변을 160만큼 그었나요?', cmd: 't.forward(160)', test: 'forward\\s*\\(\\s*160\\s*\\)' },
-          { text: '144도씩 꺾었나요?', cmd: 't.right(144)', test: '(?:left|right)\\s*\\(\\s*144\\s*\\)' }
+          { text: '펜 색을 gold로 바꿨나요?', easy: '색 바꾸기', cmd: 't.color("gold")', test: 'color\\s*\\(\\s*["\'](?:gold|#ffd700)["\']' },
+          { text: '5번 반복했나요?', easy: '5번 반복하기', loop: '5번', loopHead: true, cmd: 'for i in range(5):', test: 'range\\s*\\(\\s*5\\s*\\)' },
+          { text: '한 변을 160만큼 그었나요?', easy: '앞으로 160 걷기', loop: '5번', cmd: 't.forward(160)', test: 'forward\\s*\\(\\s*160\\s*\\)' },
+          { text: '144도씩 꺾었나요?', easy: '오른쪽으로 꺾기', loop: '5번', cmd: 't.right(144)', test: '(?:left|right)\\s*\\(\\s*144\\s*\\)' }
         ]
       }
     ]
@@ -291,10 +291,10 @@ for i in range(6):
     t.right(60)
 `,
         steps: [
-          { text: '6번 반복했나요?', cmd: 'for i in range(6):', test: 'range\\s*\\(\\s*6\\s*\\)' },
-          { text: '색 목록에서 색을 꺼냈나요?', cmd: 't.color(colors[i])', test: 'colors\\s*\\[\\s*i\\s*\\]' },
-          { text: '반지름 90 원을 그렸나요?', cmd: 't.circle(90)', test: 'circle\\s*\\(\\s*90\\s*\\)' },
-          { text: '한 번에 60도씩 돌았나요?', cmd: 't.right(60)', test: '(?:left|right)\\s*\\(\\s*60\\s*\\)' }
+          { text: '6번 반복했나요?', easy: '6번 반복하기', loop: '6번', loopHead: true, cmd: 'for i in range(6):', test: 'range\\s*\\(\\s*6\\s*\\)' },
+          { text: '색 목록에서 색을 꺼냈나요?', easy: '색 골라 쓰기', loop: '6번', cmd: 't.color(colors[i])', test: 'colors\\s*\\[\\s*i\\s*\\]' },
+          { text: '반지름 90 원을 그렸나요?', easy: '꽃잎 그리기', loop: '6번', cmd: 't.circle(90)', test: 'circle\\s*\\(\\s*90\\s*\\)' },
+          { text: '한 번에 60도씩 돌았나요?', easy: '60도 돌기', loop: '6번', cmd: 't.right(60)', test: '(?:left|right)\\s*\\(\\s*60\\s*\\)' }
         ]
       },
       {
@@ -334,10 +334,10 @@ for i in range(12):
     t.right(30)
 `,
         steps: [
-          { text: '12번 반복했나요?', cmd: 'for i in range(12):', test: 'range\\s*\\(\\s*12\\s*\\)' },
-          { text: '색 5가지가 돌아가게 했나요?', cmd: 't.color(colors[i % 5])', test: 'i\\s*%\\s*5' },
-          { text: '선이 점점 길어지나요? (i * 12)', cmd: 't.forward(20 + i * 12)', test: 'forward\\s*\\(\\s*20\\s*\\+\\s*i\\s*\\*\\s*12\\s*\\)' },
-          { text: '30도씩 꺾었나요?', cmd: 't.right(30)', test: '(?:left|right)\\s*\\(\\s*30\\s*\\)' }
+          { text: '12번 반복했나요?', easy: '12번 반복하기', loop: '12번', loopHead: true, cmd: 'for i in range(12):', test: 'range\\s*\\(\\s*12\\s*\\)' },
+          { text: '색 5가지가 돌아가게 했나요?', easy: '색 돌려 쓰기', loop: '12번', cmd: 't.color(colors[i % 5])', test: 'i\\s*%\\s*5' },
+          { text: '선이 점점 길어지나요? (i * 12)', easy: '점점 길게 긋기', loop: '12번', cmd: 't.forward(20 + i * 12)', test: 'forward\\s*\\(\\s*20\\s*\\+\\s*i\\s*\\*\\s*12\\s*\\)' },
+          { text: '30도씩 꺾었나요?', easy: '30도 꺾기', loop: '12번', cmd: 't.right(30)', test: '(?:left|right)\\s*\\(\\s*30\\s*\\)' }
         ]
       },
       {
@@ -377,9 +377,9 @@ for i in range(24):
     t.left(90)
 `,
         steps: [
-          { text: '24번 반복했나요?', cmd: 'for i in range(24):', test: 'range\\s*\\(\\s*24\\s*\\)' },
-          { text: '한 변이 점점 길어지나요? (i * 12)', cmd: 't.forward(i * 12)', test: 'forward\\s*\\(\\s*i\\s*\\*\\s*12\\s*\\)' },
-          { text: '90도씩 꺾었나요?', cmd: 't.left(90)', test: '(?:left|right)\\s*\\(\\s*90\\s*\\)' }
+          { text: '24번 반복했나요?', easy: '24번 반복하기', loop: '24번', loopHead: true, cmd: 'for i in range(24):', test: 'range\\s*\\(\\s*24\\s*\\)' },
+          { text: '한 변이 점점 길어지나요? (i * 12)', easy: '점점 길게 긋기', loop: '24번', cmd: 't.forward(i * 12)', test: 'forward\\s*\\(\\s*i\\s*\\*\\s*12\\s*\\)' },
+          { text: '90도씩 꺾었나요?', easy: '90도 꺾기', loop: '24번', cmd: 't.left(90)', test: '(?:left|right)\\s*\\(\\s*90\\s*\\)' }
         ]
       },
       {
@@ -419,9 +419,9 @@ for i in range(36):
     t.right(10)
 `,
         steps: [
-          { text: '36번 반복했나요?', cmd: 'for i in range(36):', test: 'range\\s*\\(\\s*36\\s*\\)' },
-          { text: '반지름 100 원을 그렸나요?', cmd: 't.circle(100)', test: 'circle\\s*\\(\\s*100\\s*\\)' },
-          { text: '한 번에 10도씩 돌았나요?', cmd: 't.right(10)', test: '(?:left|right)\\s*\\(\\s*10\\s*\\)' }
+          { text: '36번 반복했나요?', easy: '36번 반복하기', loop: '36번', loopHead: true, cmd: 'for i in range(36):', test: 'range\\s*\\(\\s*36\\s*\\)' },
+          { text: '반지름 100 원을 그렸나요?', easy: '꽃잎 원 그리기', loop: '36번', cmd: 't.circle(100)', test: 'circle\\s*\\(\\s*100\\s*\\)' },
+          { text: '한 번에 10도씩 돌았나요?', easy: '10도씩 돌기', loop: '36번', cmd: 't.right(10)', test: '(?:left|right)\\s*\\(\\s*10\\s*\\)' }
         ]
       }
     ]
@@ -551,11 +551,11 @@ t.write("왕선중-1-3-이주영", align="center", font=("Arial", 15, "normal"))
         /* 카드 도구는 단계(섹션)별로 체크해요 */
         sectioned: true,
         steps: [
-          { text: '1단계 · 카드 테두리 액자가 있나요?', cmd: 't.forward(340) · t.left(90)', section: 1, test: 'begin_fill[\\s\\S]*end_fill' },
-          { text: '2단계 · 위쪽에 회사명을 넣었나요?', cmd: 't.write("쏘옥컴퍼니", align="center", font=("Arial", 24, "bold"))', section: 2, test: 'write\\s*\\(\\s*"[^"_\\s][^"]*"' },
-          { text: '3단계 · 가운데에 스피로그래프를 그렸나요?', cmd: 'for i in range(36): · t.circle(35) · t.right(10)', section: 3, test: 'range\\s*\\(\\s*36\\s*\\)' },
-          { text: '4단계 · 닉네임을 넣었나요?', cmd: 't.write("달빛여우", ...)', section: 4, test: 'write\\s*\\(\\s*"[^"_\\s][^"]*"' },
-          { text: '5단계 · 학교-반번호이름을 넣었나요?', cmd: 't.write("왕선중-1-3-이름", ...)', section: 5, test: 'write\\s*\\(\\s*"[^"_\\s][^"]*"' }
+          { text: '1단계 · 카드 테두리 액자가 있나요?', easy: '금색 액자 그리기', cmd: 't.forward(340) · t.left(90)', section: 1, test: 'begin_fill[\\s\\S]*end_fill' },
+          { text: '2단계 · 위쪽에 회사명을 넣었나요?', easy: '회사명 쓰기', cmd: 't.write("쏘옥컴퍼니", align="center", font=("Arial", 24, "bold"))', section: 2, test: 'write\\s*\\(\\s*"[^"_\\s][^"]*"' },
+          { text: '3단계 · 가운데에 스피로그래프를 그렸나요?', easy: '스피로그래프 그리기', cmd: 'for i in range(36): · t.circle(35) · t.right(10)', section: 3, test: 'range\\s*\\(\\s*36\\s*\\)' },
+          { text: '4단계 · 닉네임을 넣었나요?', easy: '닉네임 쓰기', cmd: 't.write("달빛여우", ...)', section: 4, test: 'write\\s*\\(\\s*"[^"_\\s][^"]*"' },
+          { text: '5단계 · 학교-반번호이름을 넣었나요?', easy: '학교·이름 쓰기', cmd: 't.write("왕선중-1-3-이름", ...)', section: 5, test: 'write\\s*\\(\\s*"[^"_\\s][^"]*"' }
         ]
       }
     ]

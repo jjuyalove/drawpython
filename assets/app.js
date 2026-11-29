@@ -185,29 +185,64 @@
   }
 
   /* ---------- 코드 흐름 ---------- */
+  /* 단계 하나 = 카드 한 장: 큰 번호 + 쉬운 한 줄 + 명령어 칩 */
+  function flowCard(st, i, extra) {
+    const isLoopHead = !!(st.loop && st.loopHead);
+    return '<div class="step' + (extra || '') + '" data-i="' + i + '">' +
+      '<span class="dot">' + (isLoopHead ? '🔁' : (i + 1)) + '</span>' +
+      '<div class="s-body">' +
+        (isLoopHead ? '<span class="loop-badge">' + escapeHtml(st.loop) + ' 반복</span>' : '') +
+        '<div class="s-text">' + escapeHtml(st.easy || st.text) + '</div>' +
+        (st.cmd ? '<code class="s-cmd">' + escapeHtml(st.cmd) + '</code>' : '') +
+      '</div>' +
+      '<span class="s-mark"></span></div>';
+  }
+
+  /* 반복 구간은 들여쓰기 + 왼쪽 띠로 묶어 한눈에 보이게 */
+  function flowStepsHtml(steps) {
+    let out = '';
+    for (let i = 0; i < steps.length; i++) {
+      const st = steps[i];
+      if (st.loop && st.loopHead) {
+        out += flowCard(st, i, ' loop-head');
+        const body = [];
+        let j = i + 1;
+        while (j < steps.length && steps[j].loop === st.loop) { body.push(j); j++; }
+        if (body.length) {
+          out += '<div class="loop-body">' +
+            body.map(k => flowCard(steps[k], k, '')).join('') + '</div>';
+        }
+        i = j - 1;
+      } else {
+        out += flowCard(st, i, '');
+      }
+      if (i < steps.length - 1) out += '<div class="step-arrow">↓</div>';
+    }
+    return out;
+  }
+
   function renderFlow() {
     const stage = currentStage();
     const tool = currentTool();
-    $('#flow-title').textContent = '코드 흐름';
+    $('#flow-title').textContent = '이렇게 만들어요';
     $('#flow-sub').textContent = tool ? tool.emoji + ' ' + tool.name : '';
     $('#flow-tip').textContent = tool ? tool.tip : '';
 
     const list = $('#steps');
     if (!tool || !tool.steps.length) {
-      list.innerHTML = '<li class="step"><span class="dot">✦</span><div class="s-body"><div class="s-text">' +
-        (stage.intro || '') + '</div></div></li>';
+      list.innerHTML = '<div class="step intro-step"><span class="dot">✦</span><div class="s-body">' +
+        '<div class="s-text">' + escapeHtml(stage.intro || '') + '</div></div></div>';
     } else {
-      list.innerHTML = tool.steps.map((st, i) =>
-        '<li class="step" data-i="' + i + '">' +
-        '<span class="dot">' + (i + 1) + '</span>' +
-        '<div class="s-body"><div class="s-text">' + st.text + '</div>' +
-        '<code class="s-cmd">' + escapeHtml(st.cmd || '') + '</code></div>' +
-        '<span class="s-mark"></span></li>').join('');
-      $$('.step', list).forEach((li, i) => li.addEventListener('click', () => {
+      list.innerHTML = flowStepsHtml(tool.steps);
+      $$('.step', list).forEach(li => {
+        const i = parseInt(li.dataset.i, 10);
         const st = tool.steps[i];
-        if (tool.sectioned && st.section) { withEditor(() => Editor.scrollToSection(st.section)); return; }
-        if (!stepOk(tool, st, Editor.getValue())) withEditor(() => Editor.focusBlank(i));
-      }));
+        if (!st) return;
+        li.addEventListener('click', () => {
+          if (tool.sectioned && st.section) { withEditor(() => Editor.scrollToSection(st.section)); return; }
+          if (!stepOk(tool, st, Editor.getValue())) withEditor(() => Editor.focusBlank(i));
+        });
+      });
     }
 
     const foot = $('#flow-foot');
@@ -385,9 +420,10 @@
     const code = Editor.getValue();
     const results = evalResult || tool.steps.map(st => stepOk(tool, st, code));
     state.lastEval = results;
-    $$('#steps .step').forEach((li, i) => {
-      if (i >= results.length) return;
-      li.classList.toggle('ok', results[i]);
+    $$('#steps .step').forEach(li => {
+      const i = parseInt(li.dataset.i, 10);
+      if (isNaN(i) || i >= results.length) return;
+      li.classList.toggle('ok', !!results[i]);
       li.classList.toggle('ng', !results[i] && evalResult !== undefined);
       const mark = $('.s-mark', li);
       if (mark) mark.textContent = results[i] ? '✓' : (evalResult !== undefined ? '✗' : '');

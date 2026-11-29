@@ -123,31 +123,52 @@ main{
 }
 .tool.done .t-done{display:grid}
 
-/* flow */
+/* flow — 쉬운 순서도 카드 */
 .flow{margin-top:10px;border-radius:13px;border:1px solid var(--line);background:#fcfdff;overflow:hidden}
 .flow-head{display:flex;align-items:center;gap:6px;padding:9px 11px;background:#f4f7fe;border-bottom:1px solid var(--line)}
 .flow-head b{font-size:12px;font-weight:800}
 .flow-head span{margin-left:auto;font-size:10.5px;color:var(--muted);font-weight:700}
-.flow-tip{padding:10px 12px 4px;font-size:12px;line-height:1.55;color:var(--ink-soft);margin:0}
-.steps{list-style:none;margin:0;padding:8px 10px 10px;display:flex;flex-direction:column;gap:6px}
-.step{display:flex;gap:8px;align-items:flex-start;padding:7px 8px;border-radius:9px;background:#fff;border:1px solid #eef1f7;transition:.2s}
+.flow-tip{display:none;padding:10px 12px 4px;font-size:12px;line-height:1.55;color:var(--ink-soft);margin:0}
+body.hints .flow-tip{display:block}
+.steps{margin:0;padding:10px;display:flex;flex-direction:column;gap:0}
+.step{
+  display:flex;gap:9px;align-items:flex-start;padding:9px 10px 9px 9px;border-radius:12px;background:#fff;
+  border:1.5px solid #e9eef7;box-shadow:0 1px 2px rgba(29,36,51,.05);transition:.18s;cursor:pointer
+}
+.step:hover{border-color:#c9c6ff;transform:translateY(-1px)}
 .step .dot{
-  flex:0 0 auto;width:18px;height:18px;border-radius:50%;background:#eef1f7;color:#8b98ab;
-  font-size:10.5px;font-weight:800;display:grid;place-items:center;margin-top:1px
+  flex:0 0 auto;width:26px;height:26px;border-radius:9px;background:var(--brand);color:#fff;
+  font-size:13px;font-weight:900;display:grid;place-items:center;margin-top:1px;
+  box-shadow:0 3px 8px rgba(91,91,214,.22)
 }
 .step .s-body{flex:1;min-width:0}
-.step .s-text{font-size:12px;font-weight:700;line-height:1.45;color:var(--ink)}
+.step .s-text{font-size:13px;font-weight:800;line-height:1.4;color:var(--ink);letter-spacing:-.2px}
 .step .s-cmd{
-  display:none;margin-top:4px;font-family:var(--mono);font-size:11.5px;color:#4b3fa8;background:#f4f2ff;
-  border:1px dashed #d6d1ff;border-radius:6px;padding:3px 6px;word-break:break-all
+  display:inline-block;margin-top:5px;font-family:var(--mono);font-size:11.5px;color:#4b3fa8;background:#f4f2ff;
+  border:1px dashed #d6d1ff;border-radius:7px;padding:3px 7px;word-break:break-all;max-width:100%
 }
-body.hints .step .s-cmd{display:block}
-.step .s-mark{flex:0 0 auto;font-size:13px;font-weight:900;margin-top:1px;color:#cfd6e2}
+.step .s-mark{flex:0 0 auto;font-size:14px;font-weight:900;margin-top:3px;color:#cfd6e2}
+.step-arrow{display:flex;justify-content:center;color:#c7d0e4;font-size:13px;font-weight:900;line-height:1;padding:3px 0}
+.step.intro-step{cursor:default;border-color:#eef1f7}
+.step.intro-step .dot{background:#eef1f7;color:#8b98ab;box-shadow:none}
+/* 반복 구간: 🔁 배지 + 들여쓰기 묶음 */
+.step.loop-head{border-color:#ddd6ff;background:linear-gradient(180deg,#faf8ff,#fff)}
+.step.loop-head .dot{background:#7c5cf0}
+.step.loop-head .s-text{color:#5b3fd1}
+.loop-badge{
+  display:inline-block;font-size:10px;font-weight:900;color:#6b46e5;background:#efeaff;border-radius:99px;
+  padding:2px 8px;margin-bottom:3px;letter-spacing:-.2px
+}
+.loop-body{
+  margin:6px 0 6px 12px;padding:7px 0 7px 11px;border-left:3px solid #d9d2ff;
+  display:flex;flex-direction:column;gap:6px
+}
+.loop-body .step{background:#fdfcff;border-color:#efecff}
 .step.ok{background:var(--green-soft);border-color:#b8f0dd}
-.step.ok .dot{background:var(--green);color:#fff}
+.step.ok .dot{background:var(--green);box-shadow:none}
 .step.ok .s-mark{color:var(--green)}
 .step.ng{background:var(--red-soft);border-color:#ffd2d2}
-.step.ng .dot{background:var(--red);color:#fff}
+.step.ng .dot{background:var(--red);box-shadow:none}
 .step.ng .s-mark{color:var(--red)}
 .flow-foot{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px 11px}
 .mini{
