@@ -534,7 +534,7 @@ colors = ["#ffd43b", "#ff8787", "#f2d98d"]
 
 for i in range(36):
     t.color(colors[i % 3])
-    t.circle(35)
+    t.circle(30)
     t.right(10)
 
 # ══════ 4단계 · 닉네임 ══════
@@ -553,7 +553,7 @@ t.write("왕선중-1-3-이주영", align="center", font=("Arial", 15, "normal"))
         steps: [
           { text: '1단계 · 카드 테두리 액자가 있나요?', easy: '금색 액자 그리기', cmd: 't.forward(340) · t.left(90)', section: 1, test: 'begin_fill[\\s\\S]*end_fill' },
           { text: '2단계 · 위쪽에 회사명을 넣었나요?', easy: '회사명 쓰기', cmd: 't.write("쏘옥컴퍼니", align="center", font=("Arial", 24, "bold"))', section: 2, test: 'write\\s*\\(\\s*"[^"_\\s][^"]*"' },
-          { text: '3단계 · 가운데에 스피로그래프를 그렸나요?', easy: '스피로그래프 그리기', cmd: 'for i in range(36): · t.circle(35) · t.right(10)', section: 3, test: 'range\\s*\\(\\s*36\\s*\\)' },
+          { text: '3단계 · 가운데에 스피로그래프를 그렸나요?', easy: '스피로그래프 그리기', cmd: 'for i in range(36): · t.circle(30) · t.right(10)', section: 3, test: 'range\\s*\\(\\s*36\\s*\\)' },
           { text: '4단계 · 닉네임을 넣었나요?', easy: '닉네임 쓰기', cmd: 't.write("달빛여우", ...)', section: 4, test: 'write\\s*\\(\\s*"[^"_\\s][^"]*"' },
           { text: '5단계 · 학교-반번호이름을 넣었나요?', easy: '학교·이름 쓰기', cmd: 't.write("왕선중-1-3-이름", ...)', section: 5, test: 'write\\s*\\(\\s*"[^"_\\s][^"]*"' }
         ]
