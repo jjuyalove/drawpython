@@ -12,6 +12,7 @@
     drafts: {},
     progress: { s1: {}, s2: {}, s3: { done: false } },
     hints: false,
+    guideOpen: { print: true, turtle: false },
     font: 14,
     lastEval: null,
     mtab: 'tools'
@@ -221,47 +222,57 @@
     return out;
   }
 
-  /* ── 빈 에디터 탭: 왼쪽에 print() 사용법 + 터틀 사용법 카드 ── */
+  /* ── 빈 에디터 탭: 왼쪽에 print() 사용법 + 터틀 사용법 (누르면 펼쳐지는 아코디언) ── */
   function renderGuide(stage, tool) {
-    const guides = [window.PRINT_GUIDE, window.TURTLE_GUIDE].filter(Boolean);
+    const guides = [
+      { key: 'print', g: window.PRINT_GUIDE },
+      { key: 'turtle', g: window.TURTLE_GUIDE }
+    ].filter(x => x.g);
     if (!guides.length) return;
     $('#flow-title').textContent = '이렇게 써요';
-    $('#flow-sub').textContent = '📝 ' + (stage.name || '빈 에디터');
+    $('#flow-sub').textContent = '눌러서 펼치기';
     $('#flow-tip').textContent = (tool && tool.tip) || stage.intro || '';
 
-    const refs = [];   // 복사할 코드 모음 (버튼 data-copy 인덱스)
-    const html = guides.map((g, gi) => {
-      let h = '<div class="pguide-head' + (gi ? ' sep' : '') + '">' +
-        '<span class="pg-emoji">' + (g.emoji || '') + '</span><b>' + escapeHtml(g.title) + '</b></div>' +
-        '<div class="pguide-intro">' + escapeHtml(g.intro) + '</div>';
-      h += g.items.map(it => {
-        const idx = refs.push(it.ex) - 1;
-        return '<div class="pcard">' +
+    const html = guides.map(({ key, g }) => {
+      const open = !!state.guideOpen[key];
+      let body = '<div class="pguide-intro">' + escapeHtml(g.intro) + '</div>';
+      body += g.items.map(it =>
+        '<div class="pcard">' +
           '<div class="pcard-head"><span class="pemoji">' + it.emoji + '</span>' +
-            '<b>' + escapeHtml(it.t) + '</b>' +
-            '<button class="pcopy" data-copy="' + idx + '">📋 복사</button></div>' +
+            '<b>' + escapeHtml(it.t) + '</b></div>' +
           (it.d ? '<p class="pdesc">' + escapeHtml(it.d) + '</p>' : '') +
           '<pre class="pcode"><code>' + escapeHtml(it.ex) + '</code></pre>' +
           (it.out ? '<div class="pout"><em>→ 결과</em><span>' + escapeHtml(it.out) + '</span></div>' : '') +
-        '</div>';
-      }).join('');
-      if (g.foot) h += '<div class="pfoot">' + escapeHtml(g.foot) + '</div>';
-      return h;
+        '</div>').join('');
+      if (g.foot) body += '<div class="pfoot">' + escapeHtml(g.foot) + '</div>';
+      return '<div class="pac' + (open ? ' open' : '') + '" data-key="' + key + '">' +
+        '<button class="pac-head" aria-expanded="' + open + '">' +
+          '<span class="pg-emoji">' + (g.emoji || '') + '</span>' +
+          '<b>' + escapeHtml(g.title) + '</b>' +
+          '<span class="pchev">▾</span></button>' +
+        '<div class="pac-body">' + body + '</div></div>';
     }).join('');
 
     const list = $('#steps');
     list.classList.add('pguide');
     list.innerHTML = html;
 
-    $$('.pcopy', list).forEach(btn => btn.addEventListener('click', async () => {
-      const ex = refs[parseInt(btn.dataset.copy, 10)];
-      if (ex === undefined) return;
-      const ok = await copyText(ex);
-      toast(ok ? '📋 복사했어요! 빈 에디터에 붙여넣기(Ctrl+V)' : '📋 복사가 안 됐어요. 코드를 직접 적어 주세요.',
-            ok ? 'green' : 'gold');
-      btn.classList.add('ok');
-      btn.textContent = ok ? '✓ 복사됨' : '복사 실패';
-      setTimeout(() => { btn.classList.remove('ok'); btn.textContent = '📋 복사'; }, 1400);
+    /* 펼치면 다른 하나는 접힌다 (다시 누르면 접기) */
+    $$('.pac-head', list).forEach(head => head.addEventListener('click', () => {
+      const wrap = head.parentElement;
+      const key = wrap.dataset.key;
+      const willOpen = !wrap.classList.contains('open');
+      $$('.pac', list).forEach(w => {
+        w.classList.remove('open');
+        const h = $('.pac-head', w);
+        if (h) h.setAttribute('aria-expanded', 'false');
+        state.guideOpen[w.dataset.key] = false;
+      });
+      if (willOpen) {
+        wrap.classList.add('open');
+        head.setAttribute('aria-expanded', 'true');
+        state.guideOpen[key] = true;
+      }
     }));
 
     const foot = $('#flow-foot');

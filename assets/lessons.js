@@ -4,7 +4,7 @@
 */
 
 /* ===== 왼쪽 설명에 그리는 print() 안내 (빈 에디터 탭) =====
-   items[].ex 는 📋 복사 버튼으로 복사되는 코드, out 은 실행하면 콘솔에 나오는 결과입니다. */
+   items[].ex 는 화면에 보여 줄 예시 코드, out 은 실행하면 콘솔에 나오는 결과입니다. */
 window.PRINT_GUIDE = {
   emoji: '🖨',
   title: 'print() 이렇게 써요',
@@ -55,7 +55,7 @@ window.PRINT_GUIDE = {
       out: '3 x 5 = 15'
     }
   ],
-  foot: '💡 직접 처 보면 기억에 더 오래 남아요. [📋 복사] → 빈 에디터에 붙여넣기(Ctrl+V) → [▶ 실행]!'
+  foot: '💡 예시를 보고 직접 쳐 보세요. 손으로 친 코드는 기억에 더 오래 남아요. 다 쳤으면 [▶ 실행]!'
 };
 
 /* ===== 왼쪽 설명에 그리는 터틀 안내 (빈 에디터 탭, print() 아래) ===== */
@@ -91,12 +91,12 @@ window.TURTLE_GUIDE = {
     },
     {
       emoji: '🎨', t: '색 바꾸기',
-      d: '선 색을 바꿔요. red, gold 처럼 색 이름이나 "#ff6b6b" 코드를 써도 돼요. (왼쪽 아래 색상 팔레트에서 복사 가능)',
+      d: '선 색을 바꿔요. red, gold 처럼 색 이름이나 "#ff6b6b" 코드를 써도 돼요. (왼쪽 아래 색상 팔레트를 누르면 색 코드를 복사할 수 있어요)',
       ex: 't.color("red")'
     },
     {
-      emoji: '▶️', t: '한 번에 쳐 보기 (통째로 복사)',
-      d: '위 내용을 순서대로 이어 붙인 시작 코드예요. 빈 에디터에 붙여넣고 실행하면 거북이가 ㄴ자로 걷고 원을 그려요.',
+      emoji: '▶️', t: '한 번에 쳐 보기 (시작 코드)',
+      d: '위 내용을 순서대로 이어 붙인 시작 코드예요. 빈 에디터에 한 줄씩 직접 쳐 넣고 실행하면 거북이가 ㄴ자로 걷고 원을 그려요.',
       ex: 'import turtle\n\nt = turtle.Turtle()\nt.shape("turtle")\nt.color("red")\n\nt.forward(100)\nt.right(90)\nt.forward(100)\nt.circle(50)'
     }
   ],
@@ -112,7 +112,7 @@ window.LESSONS = [
     sub: 'print() · 터틀',
     stage: 0,
     guide: 'print',
-    intro: '아무것도 없는 종이예요. 왼쪽 예시를 복사하거나 직접 쳐서 print()로 글자를 찍고, 터틀로 그림도 그려 보세요.',
+    intro: '아무것도 없는 종이예요. 왼쪽 예시를 보고 직접 쳐서 print()로 글자를 찍고, 터틀로 그림도 그려 보세요.',
     tools: [
       {
         id: 'free-empty',
@@ -120,7 +120,7 @@ window.LESSONS = [
         name: '빈 에디터',
         sub: '아무것도 없이 시작',
         file: 'my_code.py',
-        tip: '빈 종이예요. print("Hello Python") 이나 import turtle 로 시작해 보세요. 왼쪽 설명의 [📋 복사]로 예시를 가져온 뒤 [▶ 실행]!',
+        tip: '빈 종이예요. print("Hello Python") 이나 import turtle 를 직접 쳐 보고 [▶ 실행]을 눌러 보세요.',
         code: '',
         solution: '',
         steps: []
