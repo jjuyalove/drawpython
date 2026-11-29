@@ -582,35 +582,69 @@ window.PALETTE = [
   { n: 'goldenrod', h: '#d4af37' }
 ];
 
-/* 명령어 사전 (도움말 모달) */
+/* 명령어 사전 (도움말 모달): 왼쪽 카테고리 · 오른쪽 설명 카드 */
 window.CHEATSHEET = [
-  { g: '거북이 준비', rows: [
-    ['import turtle', '터틀 도구 불러오기'],
-    ['t = turtle.Turtle()', '내 거북이 만들기'],
-    ['t.shape("turtle")', '거북이 모양으로 보이기'],
-    ['t.speed(0)', '가장 빠르게 그리기'],
-    ['t.hideturtle()', '거북이 숨기기']
-  ]},
-  { g: '움직이기', rows: [
-    ['t.forward(100)', '앞으로 100만큼'],
-    ['t.backward(100)', '뒤로 100만큼'],
-    ['t.right(90)', '오른쪽으로 90도'],
-    ['t.left(90)', '왼쪽으로 90도'],
-    ['t.goto(x, y)', '그 자리로 이동 (0,0이 가운데)'],
-    ['t.circle(50)', '반지름 50 원 그리기']
-  ]},
-  { g: '펜 · 색', rows: [
-    ['t.pensize(4)', '펜 굵기 4'],
-    ['t.color("red")', '펜+채우기 색'],
-    ['t.pencolor("#ff6b6b")', '선 색만 바꾸기'],
-    ['t.fillcolor("gold")', '채우기 색만 바꾸기'],
-    ['t.penup() / t.pendown()', '펜 들기 / 내리기'],
-    ['t.begin_fill() / t.end_fill()', '색칠 시작 / 끝']
-  ]},
-  { g: '글자 · 반복', rows: [
-    ['t.write("안녕", align="center", font=("Arial", 20, "bold"))', '글자 쓰기'],
-    ['for i in range(4):', '4번 반복하기'],
-    ['    (들여쓰기 4칸)', '반복할 코드는 안쪽에'],
-    ['print("결과")', '콘솔 창에 출력']
-  ]}
+  {
+    emoji: '🐢', name: '이동·회전',
+    items: [
+      { t: '앞으로 걷기', d: '거북이가 보는 방향으로 그만큼 걸어요.', ex: 't.forward(100)' },
+      { t: '뒤로 걷기', d: '뒤로 물러나요. 그린 선은 그대로 남아요.', ex: 't.backward(60)' },
+      { t: '오른쪽으로 돌기', d: '제자리에서 시계 방향으로 돌아요.', ex: 't.right(90)' },
+      { t: '왼쪽으로 돌기', d: '제자리에서 반시계 방향으로 돌아요.', ex: 't.left(90)' },
+      { t: '순간 이동', d: '(0, 0)이 화면 가운데예요. 펜을 들고 이동하면 선이 안 그려져요.', ex: 't.penup()\nt.goto(-50, 0)\nt.pendown()' },
+      { t: '원 그리기', d: '반지름 60짜리 동그라미를 그려요.', ex: 't.circle(60)' },
+      { t: '반원 그리기', d: '두 번째 숫자는 각도예요. 180이면 반 바퀴!', ex: 't.circle(60, 180)' },
+      { t: '처음 자리로', d: '거북이를 처음 위치(가운데)로 되돌려요.', ex: 't.home()' }
+    ]
+  },
+  {
+    emoji: '⭕', name: '도형·채우기',
+    items: [
+      { t: '색으로 채우기', d: 'begin_fill() 과 end_fill() 사이에 그린 도형이 채워져요. 먼저 t.fillcolor("색")으로 채울 색을 정해요.', ex: 't.fillcolor("gold")\nt.begin_fill()\nfor i in range(4):\n    t.forward(100)\n    t.left(90)\nt.end_fill()' },
+      { t: '점 찍기', d: '지금 자리에 동그란 점을 찍어요.', ex: 't.dot(20)' },
+      { t: '삼각형', d: '3번 반복하고 120도씩 꺾으면 정삼각형!', ex: 'for i in range(3):\n    t.forward(120)\n    t.left(120)' },
+      { t: '별', d: '5번 반복하고 144도씩 꺾으면 별이 돼요.', ex: 'for i in range(5):\n    t.forward(120)\n    t.right(144)' },
+      { t: '사각형', d: '4번 반복하고 90도씩 꺾으면 정사각형!', ex: 'for i in range(4):\n    t.forward(120)\n    t.left(90)' }
+    ]
+  },
+  {
+    emoji: '🎨', name: '색상·선 굵기',
+    items: [
+      { t: '펜 굵기', d: '숫자가 클수록 선이 두꺼워져요. (1~10)', ex: 't.pensize(6)' },
+      { t: '펜 색 바꾸기', d: '선 색만 바꿔요. 색 이름이나 #코드 둘 다 OK!', ex: 't.pencolor("#ff6b6b")\nt.forward(100)' },
+      { t: '채우기 색 바꾸기', d: '도형 안을 채울 색만 바꿔요.', ex: 't.fillcolor("#ffd43b")' },
+      { t: '펜색·채우기색 한 번에', d: '괄호 안에 두 색을 쉼표로 나눠 적어요.', ex: 't.color("#ff6b6b", "#ffd43b")' },
+      { t: '색 이름으로 정하기', d: 'red, gold, tomato, steelblue, violet 처럼 이름을 그대로 써도 돼요.', ex: 't.color("steelblue")\nt.circle(60)' },
+      { t: '그리는 속도', d: '0이 가장 빨라요. 1~10은 숫자가 클수록 빨라요.', ex: 't.speed(0)' },
+      { t: '거북이 숨기기', d: '그림만 깔끔하게 보이게 거북이를 숨겨요.', ex: 't.hideturtle()' }
+    ]
+  },
+  {
+    emoji: '✍️', name: '글자(크기·굵기·정렬)',
+    items: [
+      { t: '글자 쓰기 (기본)', d: '거북이가 있는 자리에 글자를 써요.', ex: 't.write("안녕!")' },
+      { t: '크기·굵기·정렬 한 번에', d: 'font=("폰트", 크기, 굵기) · align=정렬. 크기는 숫자를 키우면 커지고, 굵기는 "bold"(굵게) 또는 "normal"(보통).', ex: 't.write("타로 명함", align="center", font=("맑은 고딕", 18, "bold"))' },
+      { t: '글자 크기 비교', d: '12는 작게, 30은 아주 크게. 필요한 숫자를 골라 쓰세요.', ex: 't.write("작은 글자", font=("Arial", 12, "normal"))\nt.penup()\nt.goto(0, -60)\nt.pendown()\nt.write("큰 글자", font=("Arial", 30, "bold"))' },
+      { t: '굵게 / 보통', d: '"bold"는 굵게, "normal"은 보통 두께예요.', ex: 't.write("굵은 글자", font=("Arial", 20, "bold"))\nt.penup()\nt.goto(0, -50)\nt.pendown()\nt.write("보통 글자", font=("Arial", 20, "normal"))' },
+      { t: '정렬 3가지', d: 'left는 왼쪽, center는 가운데, right는 오른쪽 기준으로 글자가 놓여요.', ex: 't.write("왼쪽", align="left")\nt.write("가운데", align="center")\nt.write("오른쪽", align="right")' },
+      { t: '글자 색 바꾸기', d: 't.color()로 색을 바꾼 다음 write()를 쓰면 글자에도 그 색이 입혀져요.', ex: 't.color("white")\nt.write("하얀 글자", align="center", font=("Arial", 20, "bold"))' },
+      { t: '두 줄로 쓰기', d: '문자열 안에서 \\n 을 넣으면 줄이 바뀌어요.', ex: 't.write("첫째 줄\\n둘째 줄", align="center", font=("Arial", 16, "normal"))' }
+    ]
+  },
+  {
+    emoji: '🔁', name: '반복문(for)',
+    items: [
+      { t: '4번 반복하기', d: 'range(4)는 0,1,2,3 네 번! 반복할 코드는 반드시 4칸 들여쓰기 해요.', ex: 'for i in range(4):\n    t.forward(100)\n    t.left(90)' },
+      { t: '색을 돌려 가며 그리기', d: 'i % 3 은 0,1,2,0,1,2… 색 목록을 돌려 써요.', ex: 'colors = ["red", "gold", "skyblue"]\nfor i in range(6):\n    t.color(colors[i % 3])\n    t.forward(80)\n    t.left(60)' },
+      { t: '스피로그래프', d: '조금씩 돌면서 원을 겹쳐 그리면 꽃무늬가 돼요.', ex: 'for i in range(36):\n    t.circle(80)\n    t.right(10)' },
+      { t: '점점 길게 그리기', d: 'i * 12 처럼 i를 곱하면 한 바퀴마다 선이 길어져요.', ex: 'for i in range(24):\n    t.forward(i * 12)\n    t.left(90)' }
+    ]
+  },
+  {
+    emoji: '🏠', name: '도형 조합 예시',
+    items: [
+      { t: '🏠 집 그리기', d: '사각형(벽) + 삼각형(지붕) + 사각형(문·창문). 복사해서 빈 종이에 붙여 넣고 실행해 보세요!', ex: 'import turtle\n\nt = turtle.Turtle()\nt.speed(0)\nt.pensize(3)\nt.hideturtle()\n\n# 벽 (사각형)\nt.penup()\nt.goto(-80, -70)\nt.pendown()\nt.pencolor("#8d6e63")\nt.fillcolor("#ffe8cc")\nt.begin_fill()\nfor i in range(2):\n    t.forward(160)\n    t.left(90)\n    t.forward(110)\n    t.left(90)\nt.end_fill()\n\n# 지붕 (삼각형)\nt.penup()\nt.goto(-95, 40)\nt.pendown()\nt.pencolor("#8d6e63")\nt.fillcolor("#ff6b6b")\nt.begin_fill()\nt.goto(0, 130)\nt.goto(95, 40)\nt.goto(-95, 40)\nt.end_fill()\n\n# 문 (사각형)\nt.penup()\nt.goto(-22, -70)\nt.pendown()\nt.pencolor("#8d6e63")\nt.fillcolor("#a1662f")\nt.begin_fill()\nfor i in range(2):\n    t.forward(44)\n    t.left(90)\n    t.forward(66)\n    t.left(90)\nt.end_fill()\n\n# 창문 (사각형)\nt.penup()\nt.goto(38, -25)\nt.pendown()\nt.pencolor("#8d6e63")\nt.fillcolor("#74c0fc")\nt.begin_fill()\nfor i in range(2):\n    t.forward(32)\n    t.left(90)\n    t.forward(32)\n    t.left(90)\nt.end_fill()\n\n# 이름표\nt.penup()\nt.goto(0, -200)\nt.pencolor("#495057")\nt.write("우리 집", align="center", font=("Arial", 18, "bold"))' },
+      { t: '🎄 도형으로 트리 만들기', d: '삼각형 3층 + 사각형 기둥. 층마다 크기를 줄여서 크리스마스 트리를 만들어요.', ex: 'import turtle\n\nt = turtle.Turtle()\nt.speed(0)\nt.pensize(3)\nt.hideturtle()\n\n# 기둥 (사각형)\nt.penup()\nt.goto(-20, -170)\nt.pendown()\nt.pencolor("#6b4423")\nt.fillcolor("#8d6e63")\nt.begin_fill()\nfor i in range(2):\n    t.forward(40)\n    t.left(90)\n    t.forward(60)\n    t.left(90)\nt.end_fill()\n\n# 잎 3층 (삼각형 3개, 위로 갈수록 작게)\nwidths = [200, 160, 120]\nheights = [110, 100, 90]\nys = [-110, -40, 30]\nt.pencolor("#2f9e44")\nt.fillcolor("#51cf66")\nfor i in range(3):\n    half = widths[i] / 2\n    t.penup()\n    t.goto(-half, ys[i])\n    t.pendown()\n    t.begin_fill()\n    t.goto(0, ys[i] + heights[i])\n    t.goto(half, ys[i])\n    t.goto(-half, ys[i])\n    t.end_fill()\n\n# 인사말\nt.penup()\nt.goto(0, -215)\nt.pencolor("#495057")\nt.write("메리 크리스마스", align="center", font=("Arial", 16, "bold"))' }
+    ]
+  }
 ];

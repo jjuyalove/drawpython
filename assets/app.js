@@ -656,24 +656,55 @@
     Console.sys('왼쪽에서 단계를 고르고, 가운데 빈칸을 채운 뒤 [▶ 실행]을 눌러 보세요.');
   }
 
+  /* ---------- 명령어 사전 모달 ---------- */
+  let cheatCopy = {};
+
   function openCheat() {
     const body = $('#cheat-body');
-    body.innerHTML = CHEATSHEET.map(g =>
-      '<h5>' + g.g + '</h5><div class="cmd-grid">' +
-      g.rows.map(r => '<div class="cmd-row"><code>' + escapeHtml(r[0]) + '</code><span>' + escapeHtml(r[1]) + '</span></div>').join('') +
-      '</div>').join('') +
-      '<h5>이렇게 하면 좋아요</h5>' +
-      '<p>· 코드를 실행하려면 <b>Ctrl + Enter</b> 또는 <b>[▶ 실행]</b> 버튼.</p>' +
-      '<p>· 들여쓰기는 <b>Tab</b> 키. <b>:</b> 로 끝나는 줄에서 Enter를 누르면 자동으로 4칸 들여쓰기 돼요.</p>' +
-      '<p>· 색은 왼쪽 아래 색상 팔레트를 누르면 커서 자리에 바로 들어가요.</p>' +
-      '<p>· 실수해도 괜찮아요. [↺] 버튼을 누르면 예제 처음 코드로 돌아가요.</p>' +
-      '<h5>🧑‍🏫 선생님 수업 팁</h5>' +
-      '<p>· <b>수업 흐름</b>: 미션 1(도형) → 2(반복·색) → 3(타로 명함). 한 도구는 10~15분이면 충분해요.</p>' +
-      '<p>· <b>시연</b>할 때는 [정답 채우기]로 완성 코드를 띄우고 [▶ 실행]을 눌러 보여 주세요. 학생 화면은 그대로 두고 선생님 PC에서만 써도 됩니다.</p>' +
-      '<p>· <b>막히는 학생</b>: 왼쪽 [💡 힌트 보기]로 명령어를 보여 주고, 그래도 안 되면 빨간 단계를 눌러 그 빈칸으로 커서를 이동시켜 주세요.</p>' +
-      '<p>· <b>작품 저장</b>: 명함을 완성하면 [🖼 PNG 저장] → 다운로드 폴더에 저장돼요.</p>' +
-      '<p>· <b>진행도</b>는 그 PC의 브라우저에 저장됩니다. 다른 PC로 옮기면 처음부터 시작해요.</p>' +
-      '<p>· <b>프로젝터</b>에서는 [A+]로 글자를 키우고, [⛶] 대신 브라우저 전체화면(F11)을 쓰면 크게 보여 줄 수 있어요.</p>';
+    cheatCopy = {};
+    let nav = '', panes = '';
+
+    CHEATSHEET.forEach((cat, ci) => {
+      nav += '<button class="cnav' + (ci === 0 ? ' active' : '') + '" data-cat="' + ci + '">' +
+        '<span class="cnav-emoji">' + cat.emoji + '</span><span>' + escapeHtml(cat.name) + '</span></button>';
+      let cards = '';
+      (cat.items || []).forEach((it, ii) => {
+        const id = 'c' + ci + '-' + ii;
+        const code = it.ex || it.c || '';
+        cheatCopy[id] = code;
+        const tall = code.split('\n').length > 8;
+        cards += '<div class="ccard">' +
+          '<div class="ccard-head"><b>' + escapeHtml(it.t) + '</b>' +
+            '<button class="ccopy" data-copy="' + id + '">📋 코드 복사</button></div>' +
+          (it.d ? '<p class="ccard-desc">' + escapeHtml(it.d) + '</p>' : '') +
+          '<pre class="ccode' + (tall ? ' tall' : '') + '"><code>' + escapeHtml(code) + '</code></pre>' +
+          '</div>';
+      });
+      panes += '<div class="cpane' + (ci === 0 ? ' active' : '') + '" data-pane="' + ci + '">' + cards + '</div>';
+    });
+
+    body.innerHTML = '<div class="cheat-nav">' + nav + '</div><div class="cheat-main">' + panes + '</div>';
+
+    /* 왼쪽 카테고리 → 오른쪽 설명 바꾸기 */
+    $$('.cnav', body).forEach(b => b.addEventListener('click', () => {
+      $$('.cnav', body).forEach(x => x.classList.toggle('active', x === b));
+      $$('.cpane', body).forEach(p => p.classList.toggle('active', p.dataset.pane === b.dataset.cat));
+      const main = $('.cheat-main', body);
+      if (main) main.scrollTop = 0;
+      if (isMobile()) b.scrollIntoView({ block: 'nearest', inline: 'center' });
+    }));
+
+    /* 코드 복사 → 토스트 */
+    $$('.ccopy', body).forEach(b => b.addEventListener('click', async () => {
+      const code = cheatCopy[b.dataset.copy] || '';
+      const ok = await copyText(code);
+      toast(ok ? '📋 코드를 복사했어요! 빈 종이에 붙여넣기(Ctrl+V)' : '📋 복사가 안 됐어요. 코드를 직접 적어 주세요.',
+            ok ? 'green' : 'gold');
+      b.classList.add('ok');
+      b.textContent = ok ? '✓ 복사됨' : '복사 실패';
+      setTimeout(() => { b.classList.remove('ok'); b.textContent = '📋 코드 복사'; }, 1400);
+    }));
+
     $('#modal').classList.add('open');
   }
 
