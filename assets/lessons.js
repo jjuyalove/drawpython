@@ -2,77 +2,127 @@
    각 도구(tool)는 코드 뼈대(code), 정답(solution), 그리고 미션 체크(steps)를 가집니다.
    steps[].test 는 '주석을 뺀 코드'에 적용되는 정규식 문자열입니다.
 */
+
+/* ===== 왼쪽 설명에 그리는 print() 안내 (빈 에디터 탭) =====
+   items[].ex 는 📋 복사 버튼으로 복사되는 코드, out 은 실행하면 콘솔에 나오는 결과입니다. */
+window.PRINT_GUIDE = {
+  emoji: '🖨',
+  title: 'print() 이렇게 써요',
+  sub: '빈 에디터',
+  intro: 'print()는 괄호 안의 값을 아래 콘솔 창에 보여 주는 함수예요. “무엇을 보여 줄까?”를 괄호 안에 적으면 돼요.',
+  items: [
+    {
+      emoji: '✍️', t: '글자 그대로 찍기',
+      d: '따옴표 안의 글자를 그대로 보여 줘요. 큰따옴표 " " 와 작은따옴표 \' \' 는 똑같아요.',
+      ex: 'print("Hello Python")',
+      out: 'Hello Python'
+    },
+    {
+      emoji: '🔢', t: '덧셈·곱셈 계산해서 찍기',
+      d: '숫자는 따옴표 없이 적어요. 파이썬이 먼저 계산하고 결과를 보여 줘요. ( + − * / )',
+      ex: 'print(10 + 20)\nprint(3 * 5)',
+      out: '30\n15'
+    },
+    {
+      emoji: '📦', t: '변수에 담아서 찍기',
+      d: 'name = "민준" 처럼 값을 이름표에 담아 두고 print(name) 으로 꺼내요. 쉼표로 이어 쓰면 사이에 띄어쓰기 한 칸이 들어가요.',
+      ex: 'name = "민준"\nprint("안녕,", name)',
+      out: '안녕, 민준'
+    },
+    {
+      emoji: '🔒', t: '상수(변하지 않는 값) 찍기',
+      d: '한 번 정하면 바꾸지 않는 값은 이름을 대문자로 써요. (예: PI = 3.14)'
+        + ' 변수처럼 print() 로 그대로 찍을 수 있어요.',
+      ex: 'PI = 3.14\nprint(PI)',
+      out: '3.14'
+    },
+    {
+      emoji: '➕', t: '쉼표로 여러 개 한 번에',
+      d: '글자와 계산 결과를 쉼표로 이어 적으면 한 줄에 같이 나와요.',
+      ex: 'print("결과:", 10 + 20)',
+      out: '결과: 30'
+    },
+    {
+      emoji: '🔗', t: '글자끼리 붙이기',
+      d: '+ 로 글자를 이으면 띄어쓰기 없이 딱 붙어 나와요. (쉼표와 다른 점!)',
+      ex: 'print("Hello" + "Python")',
+      out: 'HelloPython'
+    },
+    {
+      emoji: '🧮', t: '글자와 계산 결과 함께 찍기',
+      d: '앞은 글자, 뒤는 계산! 쉼표로 나눠 적으면 계산 결과까지 같이 나와요.',
+      ex: 'print("3 x 5 =", 3 * 5)',
+      out: '3 x 5 = 15'
+    }
+  ],
+  foot: '💡 직접 처 보면 기억에 더 오래 남아요. [📋 복사] → 빈 에디터에 붙여넣기(Ctrl+V) → [▶ 실행]!'
+};
+
+/* ===== 왼쪽 설명에 그리는 터틀 안내 (빈 에디터 탭, print() 아래) ===== */
+window.TURTLE_GUIDE = {
+  emoji: '🐢',
+  title: '터틀(turtle) 이렇게 시작해요',
+  intro: '터틀은 거북이가 걸어 다니며 그림을 그리는 기능이에요. 오른쪽 실행창에 그려집니다. “불러오기 → 거북이 만들기 → 명령” 순서만 기억하세요!',
+  items: [
+    {
+      emoji: '📥', t: '거북이 기능 불러오기',
+      d: '파이썬에 들어 있는 turtle 기능을 처음에 한 번 불러와요. import 는 맨 윗줄에 한 번만!',
+      ex: 'import turtle'
+    },
+    {
+      emoji: '🐣', t: '내 거북이 한 마리 만들기',
+      d: 'turtle.Turtle() 로 거북이를 한 마리 만들고 이름을 t 라고 붙여요. 그다음부터는 t. 뒤에 명령을 붙여요.',
+      ex: 't = turtle.Turtle()'
+    },
+    {
+      emoji: '➡️', t: '앞으로 가기',
+      d: '지금 보는 방향으로 그만큼 걸어가며 선을 그려요. 숫자가 클수록 길게 가요.',
+      ex: 't.forward(100)'
+    },
+    {
+      emoji: '⤵️', t: '돌기 (오른쪽 / 왼쪽)',
+      d: '제자리에서 90도씩 돌아요. forward 와 번갈아 쓰면 사각형이 돼요.',
+      ex: 't.right(90)\nt.left(90)'
+    },
+    {
+      emoji: '⭕', t: '원 그리기',
+      d: '지금 있는 자리에서 동그라미를 그려요. 숫자는 반지름(크기)이에요.',
+      ex: 't.circle(50)'
+    },
+    {
+      emoji: '🎨', t: '색 바꾸기',
+      d: '선 색을 바꿔요. red, gold 처럼 색 이름이나 "#ff6b6b" 코드를 써도 돼요. (왼쪽 아래 색상 팔레트에서 복사 가능)',
+      ex: 't.color("red")'
+    },
+    {
+      emoji: '▶️', t: '한 번에 쳐 보기 (통째로 복사)',
+      d: '위 내용을 순서대로 이어 붙인 시작 코드예요. 빈 에디터에 붙여넣고 실행하면 거북이가 ㄴ자로 걷고 원을 그려요.',
+      ex: 'import turtle\n\nt = turtle.Turtle()\nt.shape("turtle")\nt.color("red")\n\nt.forward(100)\nt.right(90)\nt.forward(100)\nt.circle(50)'
+    }
+  ],
+  foot: '💡 거북이 명령이 더 궁금하면 위 [📖 명령어 사전]을 눌러 보세요.'
+};
+
 window.LESSONS = [
-  /* ─────────────────────────── 자유 연습 ─────────────────────────── */
+  /* ─────────────────────────── 빈 에디터 (print 연습) ─────────────────────────── */
   {
     id: 'free',
-    badge: '🧪',
-    name: '자유 연습',
-    sub: '빈 에디터',
+    badge: '📝',
+    name: '빈 에디터',
+    sub: 'print() · 터틀',
     stage: 0,
-    intro: '정해진 미션 없이 마음대로! print()로 글자를 찍어 보고, 터틀도 움직여 보세요.',
+    guide: 'print',
+    intro: '아무것도 없는 종이예요. 왼쪽 예시를 복사하거나 직접 쳐서 print()로 글자를 찍고, 터틀로 그림도 그려 보세요.',
     tools: [
       {
-        id: 'free-hello',
-        emoji: '👋',
-        name: 'Hello Python',
-        sub: 'print 첫걸음',
-        file: 'hello.py',
-        tip: 'print()는 괄호 안의 내용을 아래 콘솔 창에 보여 줘요. 따옴표 안은 글자(문자열)예요.',
-        code:
-`# 👋 파이썬에게 인사를 해 봐요!
-
-print("Hello Python")
-print("안녕, 나는 중학생!")
-`,
-        solution:
-`print("Hello Python")
-print("안녕, 나는 중학생!")
-`,
-        steps: []
-      },
-      {
-        id: 'free-turtle',
-        emoji: '🐢',
-        name: '터틀 시작',
-        sub: '거북이 3줄',
-        file: 'turtle_basic.py',
-        tip: 'import turtle 로 거북이를 불러오고, t = turtle.Turtle() 로 내 거북이를 만들어요. 명령은 t. 뒤에 붙여요.',
-        code:
-`import turtle
-
-t = turtle.Turtle()
-t.shape("turtle")
-t.forward(100)
-t.right(90)
-t.forward(100)
-`,
-        solution:
-`import turtle
-
-t = turtle.Turtle()
-t.shape("turtle")
-t.forward(100)
-t.right(90)
-t.forward(100)
-`,
-        steps: []
-      },
-      {
-        id: 'free-blank',
-        emoji: '📄',
-        name: '빈 종이',
-        sub: '완전 자유',
+        id: 'free-empty',
+        emoji: '📝',
+        name: '빈 에디터',
+        sub: '아무것도 없이 시작',
         file: 'my_code.py',
-        tip: '아무것도 없는 종이예요. 하고 싶은 걸 직접 써 보세요. 막히면 오른쪽 위 [📖 명령어 사전]을 열어 보세요.',
-        code:
-`# 여기에 자유롭게 코드를 써 보세요.
-
-`,
-        solution:
-`# 여기에 자유롭게 코드를 써 보세요.
-
-`,
+        tip: '빈 종이예요. print("Hello Python") 이나 import turtle 로 시작해 보세요. 왼쪽 설명의 [📋 복사]로 예시를 가져온 뒤 [▶ 실행]!',
+        code: '',
+        solution: '',
         steps: []
       }
     ]
@@ -584,6 +634,17 @@ window.PALETTE = [
 
 /* 명령어 사전 (도움말 모달): 왼쪽 카테고리 · 오른쪽 설명 카드 */
 window.CHEATSHEET = [
+  {
+    emoji: '🖨', name: 'print() 출력',
+    items: [
+      { t: '글자 찍기', d: '따옴표 안의 글자를 그대로 콘솔 창에 보여 줘요. 큰따옴표와 작은따옴표 모두 OK!', ex: 'print("Hello Python")' },
+      { t: '계산 결과 찍기', d: '숫자는 따옴표 없이! 파이썬이 먼저 계산한 뒤 결과를 보여 줘요.', ex: 'print(10 + 20)\nprint(3 * 5)' },
+      { t: '변수·상수 찍기', d: '값을 이름표에 담아 두고 꺼내 찍어요. 변하지 않는 값은 이름을 대문자로 써요.', ex: 'name = "민준"\nPI = 3.14\nprint("안녕,", name)\nprint(PI)' },
+      { t: '여러 개 한 번에 (쉼표)', d: '쉼표로 이어 적으면 사이에 띄어쓰기 한 칸이 들어가요.', ex: 'print("결과:", 10 + 20)' },
+      { t: '글자 이어 붙이기 (+)', d: '+ 로 이으면 띄어쓰기 없이 딱 붙어 나와요. (숫자끼리는 덧셈!)', ex: 'print("Hello" + "Python")' },
+      { t: '줄 바꿔 찍기', d: '문자열 안에 \\n 을 넣으면 그 자리에서 줄이 바뀌어요.', ex: 'print("첫째 줄\\n둘째 줄")' }
+    ]
+  },
   {
     emoji: '🐢', name: '이동·회전',
     items: [

@@ -7,8 +7,8 @@
 
   const state = {
     tabId: 'free',
-    toolId: 'free-hello',
-    toolByTab: { free: 'free-hello', s1: 's1-circle', s2: 's2-flower', s3: 's3-card' },
+    toolId: 'free-empty',
+    toolByTab: { free: 'free-empty', s1: 's1-circle', s2: 's2-flower', s3: 's3-card' },
     drafts: {},
     progress: { s1: {}, s2: {}, s3: { done: false } },
     hints: false,
@@ -221,9 +221,69 @@
     return out;
   }
 
+  /* ── 빈 에디터 탭: 왼쪽에 print() 사용법 + 터틀 사용법 카드 ── */
+  function renderGuide(stage, tool) {
+    const guides = [window.PRINT_GUIDE, window.TURTLE_GUIDE].filter(Boolean);
+    if (!guides.length) return;
+    $('#flow-title').textContent = '이렇게 써요';
+    $('#flow-sub').textContent = '📝 ' + (stage.name || '빈 에디터');
+    $('#flow-tip').textContent = (tool && tool.tip) || stage.intro || '';
+
+    const refs = [];   // 복사할 코드 모음 (버튼 data-copy 인덱스)
+    const html = guides.map((g, gi) => {
+      let h = '<div class="pguide-head' + (gi ? ' sep' : '') + '">' +
+        '<span class="pg-emoji">' + (g.emoji || '') + '</span><b>' + escapeHtml(g.title) + '</b></div>' +
+        '<div class="pguide-intro">' + escapeHtml(g.intro) + '</div>';
+      h += g.items.map(it => {
+        const idx = refs.push(it.ex) - 1;
+        return '<div class="pcard">' +
+          '<div class="pcard-head"><span class="pemoji">' + it.emoji + '</span>' +
+            '<b>' + escapeHtml(it.t) + '</b>' +
+            '<button class="pcopy" data-copy="' + idx + '">📋 복사</button></div>' +
+          (it.d ? '<p class="pdesc">' + escapeHtml(it.d) + '</p>' : '') +
+          '<pre class="pcode"><code>' + escapeHtml(it.ex) + '</code></pre>' +
+          (it.out ? '<div class="pout"><em>→ 결과</em><span>' + escapeHtml(it.out) + '</span></div>' : '') +
+        '</div>';
+      }).join('');
+      if (g.foot) h += '<div class="pfoot">' + escapeHtml(g.foot) + '</div>';
+      return h;
+    }).join('');
+
+    const list = $('#steps');
+    list.classList.add('pguide');
+    list.innerHTML = html;
+
+    $$('.pcopy', list).forEach(btn => btn.addEventListener('click', async () => {
+      const ex = refs[parseInt(btn.dataset.copy, 10)];
+      if (ex === undefined) return;
+      const ok = await copyText(ex);
+      toast(ok ? '📋 복사했어요! 빈 에디터에 붙여넣기(Ctrl+V)' : '📋 복사가 안 됐어요. 코드를 직접 적어 주세요.',
+            ok ? 'green' : 'gold');
+      btn.classList.add('ok');
+      btn.textContent = ok ? '✓ 복사됨' : '복사 실패';
+      setTimeout(() => { btn.classList.remove('ok'); btn.textContent = '📋 복사'; }, 1400);
+    }));
+
+    const foot = $('#flow-foot');
+    foot.innerHTML = '<button class="mini" id="hint-btn">💡 힌트 ' + (state.hints ? '숨기기' : '보기') + '</button>' +
+      '<button class="mini" id="guide-cheat-btn">📖 명령어 사전</button>';
+    const hb = $('#hint-btn');
+    if (hb) hb.addEventListener('click', () => {
+      state.hints = !state.hints;
+      document.body.classList.toggle('hints', state.hints);
+      renderFlow();
+    });
+    const cb = $('#guide-cheat-btn');
+    if (cb) cb.addEventListener('click', openCheat);
+
+    renderHintBox(tool);
+  }
+
   function renderFlow() {
     const stage = currentStage();
     const tool = currentTool();
+    if (stage.guide) { renderGuide(stage, tool); return; }
+    $('#steps').classList.remove('pguide');
     $('#flow-title').textContent = '이렇게 만들어요';
     $('#flow-sub').textContent = tool ? tool.emoji + ' ' + tool.name : '';
     $('#flow-tip').textContent = tool ? tool.tip : '';
@@ -441,7 +501,8 @@
 
     if (!code.trim()) {
       Console.clear();
-      Console.tip('코드가 비어 있어요. 왼쪽 도구를 골라 예제를 불러와 보세요.');
+      Console.tip('에디터가 비어 있어요. print("Hello Python") 처럼 한 줄 써 보고 [▶ 실행]을 눌러 보세요.');
+      Console.sys('   왼쪽 print() 예시의 [📋 복사]를 눌러 빈 에디터에 붙여넣기(Ctrl+V) 해도 돼요.');
       return;
     }
 
@@ -606,9 +667,9 @@
         localStorage.removeItem(DRAFT_KEY);
       } catch (e) { }
       selectTab('free');
-      state.toolByTab = { free: 'free-hello', s1: 's1-circle', s2: 's2-flower', s3: 's3-card' };
-      state.toolId = 'free-hello';
-      loadTool(toolOf('free-hello'));
+      state.toolByTab = { free: 'free-empty', s1: 's1-circle', s2: 's2-flower', s3: 's3-card' };
+      state.toolId = 'free-empty';
+      loadTool(toolOf('free-empty'));
       renderMission(); renderTabs(); renderTools(); renderFlow();
       toast('진행도와 코드를 초기화했어요. 새로 시작!', 'green');
     });
