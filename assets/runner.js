@@ -114,28 +114,44 @@
 
       const started = performance.now();
       let result = { ok: true };
-      try {
-        await Sk.misceval.asyncToPromise(() =>
-          Sk.importMainWithBody('<stdin>', false, code, true)
-        );
-      } catch (err) {
-        result = { ok: false, err: err };
-        if (this.userStopped) Console.line('⏹ 실행을 멈췄어요. 코드를 고쳐서 다시 실행해 보세요.', 'tip');
-        else this.reportError(err, code);
-      }
+
+      /* 정지는 애니메이션 프레임을 직접 끊어야 즉시 먹는다 (그리는 중에는 execLimit 이 안 걸림) */
+      let stopNow = null;
+      const stopPromise = new Promise(res => { stopNow = res; });
+      this._stopRun = () => {
+        try { Sk.execLimit = 1; } catch (e) { }
+        try { if (Sk.TurtleGraphics && typeof Sk.TurtleGraphics.stop === 'function') Sk.TurtleGraphics.stop(); } catch (e) { }
+        stopNow('stop');
+      };
+
+      const skPromise = Sk.misceval.asyncToPromise(() =>
+        Sk.importMainWithBody('<stdin>', false, code, true)
+      ).then(() => 'done', (err) => { result = { ok: false, err: err }; return 'error'; });
+
+      const outcome = await Promise.race([skPromise, stopPromise]);
       const ms = Math.round(performance.now() - started);
       this.running = false;
-      Sk.execLimit = limit;
+      this._stopRun = null;
+      Sk.execLimit = DEFAULT_LIMIT;
       this.emit();
-      if (result.ok) {
-        this.setHint(false);
-        Console.ok('실행 완료 (' + ms + 'ms)');
+
+      if (outcome === 'stop') {
+        this.userStopped = true;
+        Console.line('⏹ 실행을 멈췄어요. 코드를 고쳐서 다시 실행해 보세요.', 'tip');
+        return { ok: false, stopped: true };
       }
+      if (outcome === 'error') {
+        this.reportError(result.err, code);
+        return result;
+      }
+      this.setHint(false);
+      Console.ok('실행 완료 (' + ms + 'ms)');
       return result;
     },
 
     stop() {
       this.userStopped = true;
+      if (this._stopRun) { this._stopRun(); return; }
       try { Sk.execLimit = 1; } catch (e) { }
     },
 
