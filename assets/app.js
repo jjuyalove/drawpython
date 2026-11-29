@@ -823,7 +823,7 @@
     const b = document.getElementById('btn-grid');
     if (b) {
       b.classList.toggle('on', !!on);
-      b.textContent = on ? '📐 모눈종이 ON' : '📐 모눈종이';
+      b.title = on ? '모눈종이 끄기 (흰 배경)' : '모눈종이 켜기 (격자·좌표)';
     }
     if (!silent) { try { localStorage.setItem('ptl_grid', on ? '1' : '0'); } catch (e) { } }
   }
