@@ -104,7 +104,8 @@
       this.emit();
       Console.clear();
       this.resetStage();
-      Sk.TurtleGraphics = { target: 'stage', width: STAGE_W, height: STAGE_H, animate: false };
+      /* animate: true → 코드의 t.speed(1~10) 대로 거북이가 움직이며 그린다. speed(0)이면 즉시 */
+      Sk.TurtleGraphics = { target: 'stage', width: STAGE_W, height: STAGE_H, animate: true };
       Sk.execLimit = DEFAULT_LIMIT;
       Sk.execStart = new Date();
 

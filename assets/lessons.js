@@ -148,7 +148,7 @@ window.LESSONS = [
 `import turtle
 
 t = turtle.Turtle()
-t.speed(0)
+t.speed(4)
 
 # ① 펜 굵기를 4로 정해 보세요
 
@@ -163,7 +163,7 @@ t.speed(0)
 `import turtle
 
 t = turtle.Turtle()
-t.speed(0)
+t.speed(4)
 
 t.pensize(4)
 t.color("tomato")
@@ -186,7 +186,7 @@ t.circle(80)
 `import turtle
 
 t = turtle.Turtle()
-t.speed(0)
+t.speed(4)
 
 # ① 펜 색을 "steelblue"로 바꿔 보세요
 
@@ -200,7 +200,7 @@ for i in range(____):
 `import turtle
 
 t = turtle.Turtle()
-t.speed(0)
+t.speed(4)
 
 t.color("steelblue")
 for i in range(4):
@@ -225,7 +225,7 @@ for i in range(4):
 `import turtle
 
 t = turtle.Turtle()
-t.speed(0)
+t.speed(4)
 
 # ① 펜 색을 "seagreen"으로 바꿔 보세요
 
@@ -239,7 +239,7 @@ for i in range(____):
 `import turtle
 
 t = turtle.Turtle()
-t.speed(0)
+t.speed(4)
 
 t.color("seagreen")
 for i in range(3):
@@ -264,7 +264,7 @@ for i in range(3):
 `import turtle
 
 t = turtle.Turtle()
-t.speed(0)
+t.speed(4)
 
 # ① 펜 색을 "gold"로 바꿔 보세요
 
@@ -278,7 +278,7 @@ for i in range(____):
 `import turtle
 
 t = turtle.Turtle()
-t.speed(0)
+t.speed(4)
 
 t.color("gold")
 for i in range(5):
