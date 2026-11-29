@@ -124,7 +124,7 @@
     const stages = [
       { id: 's1', n: '1', name: '도형 마스터' },
       { id: 's2', n: '2', name: '반복 아티스트' },
-      { id: 's3', n: '3', name: '나만의 명함' }
+      { id: 's3', n: '3', name: '나만의 명함 만들기' }
     ];
     pills.innerHTML = stages.map(s => {
       const done = isStageCleared(s.id);

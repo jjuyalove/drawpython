@@ -548,9 +548,6 @@ body.grid-on #stage canvas{background:transparent}
 .panel.left .step .s-cmd{font-size:calc(11.5px * var(--left-fs,1))}
 .panel.left .loop-badge{font-size:calc(10px * var(--left-fs,1))}
 .panel.left .mini{font-size:calc(11px * var(--left-fs,1))}
-.panel.left .hintbox h4{font-size:calc(11.5px * var(--left-fs,1))}
-.panel.left .hintbox li{font-size:calc(11.5px * var(--left-fs,1))}
-.panel.left .hintbox li em{font-size:calc(10.5px * var(--left-fs,1))}
 .panel.left .pguide-head b{font-size:calc(12.5px * var(--left-fs,1))}
 .panel.left .pguide-intro{font-size:calc(11.5px * var(--left-fs,1))}
 .panel.left .pcard-head b{font-size:calc(12px * var(--left-fs,1))}
