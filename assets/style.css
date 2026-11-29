@@ -273,7 +273,7 @@ body.hints .hintbox{display:block}
   position:absolute;inset:0;margin:0;border:0;padding:14px 16px 40px;
   font-family:var(--mono);font-size:14px;line-height:24px;letter-spacing:0;tab-size:4;
   font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0;
-  font-kerning:none;text-rendering:geometricPrecision;
+  font-kerning:none;text-rendering:optimizeSpeed;
   white-space:pre;background:transparent;box-sizing:border-box;
   /* 두 레이어의 폭을 똑같이: 스크롤바가 자리를 차지하지 않게 (스크롤은 휠·터치·키보드로) */
   overflow:auto;scrollbar-width:none;-ms-overflow-style:none;
