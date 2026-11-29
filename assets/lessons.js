@@ -399,7 +399,7 @@ for i in range(____):
         name: '나만의 명함 만들기',
         sub: '5단계 완성',
         file: '나만의명함.py',
-        tip: '카드는 위에서부터 차례대로 만들어요. write()는 글자를, for + circle()은 가운데 스피로그래프를 담당해요. # ✏️ 표시 줄을 내 정보로 바꿔 보세요!',
+        tip: '카드는 위에서부터 차례대로 만들어요. write()는 글자를, for문 안에 circle(30)이나 forward()·right()로 도형을 채우면 가운데 스피로그래프가 돼요. # ✏️ 표시 줄을 내 정보로 바꿔 보세요!',
         code:
 `import turtle
 
@@ -443,10 +443,22 @@ t.goto(0, 0)
 t.pendown()
 t.pensize(2)
 
-# for 문은 준비해 뒀어요. 안쪽을 직접 채워 보세요!
-# 힌트: ① t.color(colors[i % 3])  ② t.circle(30)  ③ t.right(10)
+
+
+# ───────── ✍️ 여기부터 내가 채우는 칸 ─────────
+# 💡 힌트: 아래 중 하나를 골라 for문 안(4칸 띄우고)에 넣어요.
+#    · 색 바꾸기 → t.color(colors[i % 3])
+#    · 원        → t.circle(30)
+#    · 사각형    → for j in range(4):
+#                      t.forward(40)
+#                      t.right(90)
+#    · 회전      → t.right(10)   ← 모양이 퍼지게 꼭 넣어요
 for i in range(36):
-    pass   # ✏️ 이 줄을 지우고 위 3줄을 채워요
+
+    pass   # ✏️ 이 줄을 지우고 위 힌트의 도형 코드를 채워요
+
+
+# ───────────────────────────────────────────
 
 # ══════ 4단계 · 닉네임 ══════
 t.penup()
@@ -464,7 +476,7 @@ t.write("왕선중-1-3-이름", align="center", font=("Arial", 15, "normal"))   
         steps: [
           { text: '1단계 · 카드 테두리 액자가 있나요?', easy: '금색 액자 그리기', cmd: 't.forward(340) · t.left(90)', section: 1, test: 'begin_fill[\\s\\S]*end_fill' },
           { text: '2단계 · 위쪽에 회사명을 넣었나요? (AI COMPANY)', easy: '회사명 쓰기', cmd: 't.write("AI COMPANY", align="center", font=("Arial", 24, "bold"))', section: 2, test: 'write\\s*\\(\\s*"[^"_\\s][^"]*"' },
-          { text: '3단계 · 가운데 스피로그래프를 그렸나요?', easy: '스피로그래프 그리기', cmd: 't.color(colors[i % 3]) · t.circle(30) · t.right(10)', section: 3, test: 'range\\s*\\(\\s*36\\s*\\)[\\s\\S]*circle\\s*\\(' },
+          { text: '3단계 · 가운데 도형(원·다각형)을 그렸나요?', easy: '도형 그리기', cmd: 't.circle(30) 또는 t.forward(40) · t.right(90)', section: 3, test: 'range\\s*\\(\\s*36\\s*\\)[\\s\\S]*(?:circle\\s*\\(|forward\\s*\\([\\s\\S]*?(?:right|left)\\s*\\()' },
           { text: '4단계 · 닉네임을 넣었나요?', easy: '닉네임 쓰기', cmd: 't.write("달빛여우", ...)', section: 4, test: 'write\\s*\\(\\s*"[^"_\\s][^"]*"' },
           { text: '5단계 · 학교-반번호이름을 넣었나요?', easy: '학교·이름 쓰기', cmd: 't.write("왕선중-1-3-이름", ...)', section: 5, test: 'write\\s*\\(\\s*"[^"_\\s][^"]*"' }
         ]
