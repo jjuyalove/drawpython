@@ -1,6 +1,6 @@
 /* ===== 코드 에디터: 줄번호 · 문법 강조 · 자동 들여쓰기 ===== */
 (function () {
-  const KW = /\b(import|from|as|for|in|if|elif|else|while|def|return|True|False|None|and|or|not|break|continue|pass|class|try|except|finally|with|lambda|global|print|range|len|input|str|int|float|list|dict)\b/g;
+  const KEYWORDS = /^(import|from|as|for|in|if|elif|else|while|def|return|True|False|None|and|or|not|break|continue|pass|class|try|except|finally|with|lambda|global|print|range|len|input|str|int|float|list|dict)$/;
 
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -8,19 +8,17 @@
     if (!text) return '';
     let out = '';
     let last = 0;
-    // 먼저 escape 하지 않고 토큰 단위로 처리하기 위해 원문 기준으로 스캔
     const re = /(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z0-9_]*)/g;
     let m;
     while ((m = re.exec(text))) {
       out += esc(text.slice(last, m.index));
-      if (m[1]) {                       // 숫자
+      if (m[1]) {
         out += '<span class="tok-num">' + esc(m[1]) + '</span>';
       } else {
         const word = m[2];
-        const after = text.slice(m.index + word.length).match(/^\s*\(/);
-        if (KW.test(word)) {
+        const after = /^\s*\(/.test(text.slice(m.index + word.length));
+        if (KEYWORDS.test(word)) {
           out += '<span class="tok-kw">' + esc(word) + '</span>';
-          KW.lastIndex = 0;
         } else if (after) {
           out += '<span class="tok-fn">' + esc(word) + '</span>';
         } else {
@@ -61,19 +59,51 @@
   }
 
   const Editor = {
-    ta: null, hl: null, gutter: null, lineLabel: null, blankLabel: null,
+    ta: null,             // 실제 입력/삭제를 담당하는 textarea (네이티브 편집 그대로)
+    hl: null,             // 문법 강조가 그려지는 <pre> — 이것이 스크롤 컨테이너
+    hlCode: null,         // <pre> 안에서 실제 글자가 칠해지는 <code>
+    gutter: null,
+    lineLabel: null,
+    blankLabel: null,
+    composing: false,     // 한글 IME 조합 중인가
+    painted: null,        // 화면에 그려 둔 값 (textarea.value 와 항상 같아야 함)
+
     init() {
       this.ta = document.getElementById('code');
-      this.hl = document.getElementById('hl-code');
+      this.hl = document.getElementById('hl');
+      this.hlCode = document.getElementById('hl-code');
       this.gutter = document.getElementById('gutter');
       this.lineLabel = document.getElementById('cursor-pos');
       this.blankLabel = document.getElementById('blank-count');
 
-      this.ta.addEventListener('input', () => this.render());
+      /* 값이 바뀌면 다시 그린다. 단, 한글 조합 중에는 건드리지 않는다. */
+      this.ta.addEventListener('input', () => {
+        if (this.composing) return;        // 조합이 끝나면 compositionend 에서 한 번에 그린다
+        this.render();
+      });
       this.ta.addEventListener('scroll', () => this.syncScroll());
       this.ta.addEventListener('keydown', (e) => this.onKey(e));
-      ['click', 'keyup', 'focus'].forEach(ev => this.ta.addEventListener(ev, () => this.updateCursor()));
+
+      /* 한글/중국어/일본어 IME 조합 시작·끝 */
+      this.ta.addEventListener('compositionstart', () => { this.composing = true; });
+      this.ta.addEventListener('compositionend', () => { this.composing = false; this.render(); });
+
+      /* 어떤 경로로든 화면이 값과 어긋나면 즉시 되돌린다 (남는 글자 방지) */
+      ['keyup', 'click', 'mouseup', 'focus'].forEach(ev =>
+        this.ta.addEventListener(ev, () => { this.updateCursor(); this.verify(); }));
+      document.addEventListener('selectionchange', () => {
+        if (document.activeElement === this.ta) this.verify();
+      });
+      window.addEventListener('resize', () => this.render());
+
       this.render();
+    },
+
+    /* textarea 값과 그려 둔 화면이 다르면 다시 그린다 */
+    verify() {
+      if (this.composing) return;
+      if (this.ta.value !== this.painted) this.render();
+      else this.syncScroll();
     },
 
     getValue() { return this.ta.value; },
@@ -84,12 +114,15 @@
       this.render();
       if (keepCursor) this.ta.setSelectionRange(pos, pos);
       else this.ta.setSelectionRange(0, 0);
+      this.syncScroll();
+      this.updateCursor();
     },
 
     render() {
       const src = this.ta.value;
       const lines = src.split('\n');
-      this.hl.innerHTML = lines.map(highlightLine).join('\n') + '\n';
+      this.hlCode.innerHTML = lines.map(highlightLine).join('\n') + '\n';
+      this.painted = src;
       const cur = this.currentLine();
       let g = '';
       for (let i = 0; i < lines.length; i++) {
@@ -111,7 +144,6 @@
       const lineNo = upto.split('\n').length;
       const col = upto.length - upto.lastIndexOf('\n');
       if (this.lineLabel) this.lineLabel.textContent = '줄 ' + lineNo + ' · 칸 ' + col;
-      // 현재 줄 표시
       const cur = lineNo - 1;
       [...this.gutter.children].forEach((d, i) => d.classList.toggle('cur', i === cur));
     },
@@ -123,10 +155,16 @@
       this.blankLabel.classList.toggle('blank-warn', n > 0);
     },
 
+    /* 강조 레이어와 줄번호를 textarea 스크롤에 정확히 붙인다 */
     syncScroll() {
-      this.hl.scrollTop = this.ta.scrollTop;
-      this.hl.scrollLeft = this.ta.scrollLeft;
-      this.gutter.scrollTop = this.ta.scrollTop;
+      const top = this.ta.scrollTop, left = this.ta.scrollLeft;
+      if (this.hl) { this.hl.scrollTop = top; this.hl.scrollLeft = left; }
+      if (this.gutter) this.gutter.scrollTop = top;
+    },
+
+    lineHeight() {
+      const lh = parseFloat(getComputedStyle(this.ta).lineHeight);
+      return isFinite(lh) && lh > 0 ? lh : 24;
     },
 
     insert(text, selectFrom) {
@@ -165,7 +203,7 @@
     },
 
     scrollToLine(line) {
-      const lh = 14 * 1.72;
+      const lh = this.lineHeight();
       this.ta.scrollTop = Math.max(0, line * lh - this.ta.clientHeight / 3);
       this.syncScroll();
     },
@@ -181,12 +219,17 @@
     },
 
     onKey(e) {
+      /* 한글 IME 조합 중에는 절대 개입하지 않는다 (조합 확정/취소를 방해하면 글자가 남는다) */
+      if (e.isComposing || e.keyCode === 229) return;
+
       if (e.key === 'Tab') {
         e.preventDefault();
         this.insert('    ');
         return;
       }
       if (e.key === 'Enter') {
+        /* Ctrl/Cmd+Enter 는 실행 단축키 — 여기서 줄을 넣지 않는다 */
+        if (e.ctrlKey || e.metaKey) return;
         e.preventDefault();
         const v = this.ta.value;
         const s = this.ta.selectionStart;
@@ -197,7 +240,6 @@
         this.insert('\n' + indent);
         return;
       }
-      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { /* unreachable */ }
     }
   };
 

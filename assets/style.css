@@ -202,7 +202,7 @@ body.hints .hintbox{display:block}
 .editor-wrap{flex:1 1 auto;min-height:0;display:flex;background:#12141f;position:relative}
 .gutter{
   flex:0 0 auto;width:46px;overflow:hidden;background:#0e1018;border-right:1px solid #232741;
-  padding:14px 0;user-select:none;font-family:var(--mono);font-size:14px;line-height:1.72;color:#4a5273;text-align:right
+  padding:14px 0 40px;user-select:none;font-family:var(--mono);font-size:14px;line-height:1.72;color:#4a5273;text-align:right
 }
 .gutter div{padding-right:10px}
 .gutter div.cur{color:#a5b0d6;background:#191d2c}
@@ -210,9 +210,12 @@ body.hints .hintbox{display:block}
 .code-area pre, .code-area textarea{
   position:absolute;inset:0;margin:0;border:0;padding:14px 16px 40px;
   font-family:var(--mono);font-size:14px;line-height:1.72;letter-spacing:0;tab-size:4;
+  font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0;
   white-space:pre;overflow:auto;background:transparent;
 }
+/* 강조 레이어는 textarea 와 똑같은 글자 위치를 그대로 겹쳐 놓기만 한다(스크롤은 editor.js 가 맞춘다) */
 .code-area pre{color:#cfd8ec;z-index:1;pointer-events:none;overflow:hidden}
+.code-area pre code{font:inherit;color:inherit;background:none;padding:0;border:0;text-align:left}
 .code-area textarea{
   z-index:2;color:transparent;caret-color:#ffd866;resize:none;outline:none;
   -webkit-text-fill-color:transparent;

@@ -492,6 +492,7 @@
     state.font = Math.min(22, Math.max(11, state.font + delta));
     $$('.code-area pre, .code-area textarea').forEach(el => el.style.fontSize = state.font + 'px');
     $('#gutter').style.fontSize = state.font + 'px';
+    if (window.Editor) Editor.render();   // 크기가 바뀌면 강조·줄번호 위치를 다시 맞춘다
     try { localStorage.setItem('ptl_font', state.font); } catch (e) { }
   }
 
