@@ -6,7 +6,7 @@
 <title>🐢 파이썬 터틀 스튜디오</title>
 <meta name="description" content="PC에서 바로 쓰는 파이썬 · 터틀 웹 에디터. 도형 미션 → 반복 아트 → 타로카드 명함까지.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐢</text></svg>">
-<link rel="stylesheet" href="assets/style.css?v=1795966600">
+<link rel="stylesheet" href="assets/style.css?v=1795967400">
 </head>
 <body class="">
 
@@ -106,12 +106,14 @@
 
     <div class="stage-outer">
       <div class="stage-fit" id="stage-fit">
+        <canvas id="grid" width="1520" height="1120" aria-hidden="true" hidden></canvas>
         <div id="stage"></div>
         <div class="stage-hint" id="stage-hint"><span>코드를 채우고 <b style="color:#6c5ce7">▶ 실행</b>을 눌러 보세요!</span></div>
       </div>
     </div>
 
     <div class="stage-tools">
+      <button class="btn" id="btn-grid" title="모눈종이 켜기/끄기">📐 모눈종이</button>
       <button class="btn" id="btn-save">🖼 PNG 저장</button>
       <button class="btn" id="btn-clear-stage">🧽 화면 지우기</button>
     </div>
@@ -148,9 +150,9 @@
 
 <script src="vendor/skulpt.min.js"></script>
 <script src="vendor/skulpt-stdlib.js"></script>
-<script src="assets/lessons.js?v=1795966600"></script>
-<script src="assets/editor.js?v=1795966600"></script>
-<script src="assets/runner.js?v=1795966600"></script>
-<script src="assets/app.js?v=1795966600"></script>
+<script src="assets/lessons.js?v=1795967400"></script>
+<script src="assets/editor.js?v=1795967400"></script>
+<script src="assets/runner.js?v=1795967400"></script>
+<script src="assets/app.js?v=1795967400"></script>
 </body>
 </html>

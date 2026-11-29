@@ -740,6 +740,94 @@
     });
   }
 
+  /* ---------- 모눈종이 배경 (켜고 끄기) ---------- */
+  function drawGrid() {
+    const cv = document.getElementById('grid');
+    if (!cv) return;
+    const W = 760, H = 560, S = 2;              // 2배로 그려서 또렷하게
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.scale(S, S);
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, W, H);
+
+    const cx = W / 2, cy = H / 2, step = 20, major = 100;
+
+    /* 20px 보조선 */
+    ctx.strokeStyle = 'rgba(91,91,214,.10)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = 0; x <= W; x += step) {
+      if ((x - cx) % major === 0) continue;
+      ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, H);
+    }
+    for (let y = 0; y <= H; y += step) {
+      if ((y - cy) % major === 0) continue;
+      ctx.moveTo(0, y + .5); ctx.lineTo(W, y + .5);
+    }
+    ctx.stroke();
+
+    /* 100px 기준선 */
+    ctx.strokeStyle = 'rgba(91,91,214,.22)';
+    ctx.beginPath();
+    for (let x = 0; x <= W; x += major) {
+      if (x === cx) continue;
+      ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, H);
+    }
+    for (let y = 0; y <= H; y += major) {
+      if (y === cy) continue;
+      ctx.moveTo(0, y + .5); ctx.lineTo(W, y + .5);
+    }
+    ctx.stroke();
+
+    /* X축 · Y축 */
+    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = 'rgba(240,62,62,.40)';
+    ctx.beginPath(); ctx.moveTo(0, cy + .5); ctx.lineTo(W, cy + .5); ctx.stroke();
+    ctx.strokeStyle = 'rgba(38,110,200,.40)';
+    ctx.beginPath(); ctx.moveTo(cx + .5, 0); ctx.lineTo(cx + .5, H); ctx.stroke();
+
+    /* 좌표 눈금 (가운데가 0,0) */
+    ctx.font = '600 10px system-ui, -apple-system, sans-serif';
+    ctx.fillStyle = '#93a0b4';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    for (let k = -300; k <= 300; k += 100) {
+      if (!k) continue;
+      const x = cx + k;
+      if (x < 16 || x > W - 16) continue;
+      ctx.fillText(String(k), x, cy + 4);
+    }
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    for (let k = -200; k <= 200; k += 100) {
+      if (!k) continue;
+      const y = cy - k;
+      if (y < 14 || y > H - 14) continue;
+      ctx.fillText(String(k), cx - 5, y);
+    }
+
+    /* 원점 0 (0, 0) */
+    ctx.fillStyle = '#5b5bd6';
+    ctx.beginPath(); ctx.arc(cx, cy, 3, 0, Math.PI * 2); ctx.fill();
+    ctx.font = '800 10px system-ui, -apple-system, sans-serif';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText('(0, 0)', cx + 7, cy + 5);
+  }
+
+  function setGrid(on, silent) {
+    const cv = document.getElementById('grid');
+    if (!cv) return;
+    cv.hidden = !on;
+    if (on) drawGrid();
+    document.body.classList.toggle('grid-on', !!on);
+    const b = document.getElementById('btn-grid');
+    if (b) {
+      b.classList.toggle('on', !!on);
+      b.textContent = on ? '📐 모눈종이 ON' : '📐 모눈종이';
+    }
+    if (!silent) { try { localStorage.setItem('ptl_grid', on ? '1' : '0'); } catch (e) { } }
+  }
+
   /* ---------- 시작 ---------- */
   function boot() {
     Editor.init();
@@ -813,6 +901,10 @@
       Console.clear();
       Console.sys('그림을 지웠어요. 다시 실행하면 새로 그려져요.');
     });
+    $('#btn-grid').addEventListener('click', () => setGrid(document.getElementById('grid').hidden));
+    let gridOn = false;
+    try { gridOn = localStorage.getItem('ptl_grid') === '1'; } catch (e) { }
+    setGrid(gridOn, true);
     $('#btn-cheat').addEventListener('click', openCheat);
     $('#cheat-close').addEventListener('click', () => $('#modal').classList.remove('open'));
     $('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal') $('#modal').classList.remove('open'); });
